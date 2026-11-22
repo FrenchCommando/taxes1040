@@ -9,6 +9,7 @@ from computation.forms_functions import (
     computation_2024_nyc_mfj,
 )
 from computation.forms_core_impl import fill_taxes
+from computation.form_worksheet_names import k_1040
 
 CONFIG_2024 = dict(
     year='2024',
@@ -79,6 +80,13 @@ CONFIG_2024 = dict(
             ny_recapture_brackets=[161_550, 323_200, 2_155_350, 5_000_000, 25_000_000],
         ),
     ),
+    field_maps={
+        k_1040: {
+            # the line 4c/5c rollover boxes are new in 2025 (2024: "Rollover" written next to line 4b/5b)
+            '4_c1': None,
+            '5_c1': None,
+        },
+    },
 )
 
 

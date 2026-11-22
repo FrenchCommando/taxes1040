@@ -22,6 +22,7 @@ Scenarios:
     schedule_1a_* / mfj_schedule_1a_seniors - Schedule 1-A deductions (2026 senior cutoff 1962-01-02)
     charitable_nonitemizer      - single, standard deduction + cash gifts ($1,000 cap, DAF excluded)
     mfj_charitable_nonitemizer  - MFJ, standard deduction + cash gifts ($2,000 cap)
+    roth_in_plan_conversion     - 401(k) in-plan Roth conversion (1099-R code G) + rollover to Roth IRA (code H)
 
 Run: python tests/generate_scenarios_2026.py
 """
@@ -70,6 +71,16 @@ SCENARIOS['charitable_nonitemizer'] = {
     "Charitable": [
         {"Entity": "Red Cross", "Amount": 900},
         {"Entity": "Brokerage Charitable Fund", "Amount": 600, "DonorAdvisedFund": True},
+    ],
+}
+SCENARIOS['roth_in_plan_conversion'] = {
+    # pre-tax 401(k) converted in-plan (code G, fully taxable), then the Roth 401(k) moved to a Roth IRA
+    # (code H, not taxable): both on lines 5a/5b with the rollover box checked
+    "W2": [BASE_W2],
+    "1099R": [
+        {"Payer": "401k Plan", "GrossDistribution": 50000, "TaxableAmount": 50000, "DistributionCode": "G",
+         "Federal_tax": 5000},
+        {"Payer": "401k Plan", "GrossDistribution": 50000, "TaxableAmount": 0, "DistributionCode": "H"},
     ],
 }
 SCENARIOS['mfj_charitable_nonitemizer'] = {

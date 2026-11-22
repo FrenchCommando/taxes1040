@@ -104,6 +104,16 @@ def fill_taxes(d, config):
     state_tax = sum(w['State_tax'] for w in d['W2'])
     local_tax = sum(w['Local_tax'] for w in d['W2'])
 
+    # Form 1099-R entries: GrossDistribution (box 1), TaxableAmount (box 2a), Federal_tax / State_tax / Local_tax
+    # (boxes 4, 14, 17), DistributionCode (box 7), IRA (box 7 IRA/SEP/SIMPLE checked), Payer, Owner.
+    # Box 2a is used as reported: Form 8606 (IRA basis, pro-rata rule) is not implemented
+    retirement_distributions = d.get('1099R', [])
+    retirement_federal_tax = sum(r.get('Federal_tax', 0) for r in retirement_distributions)
+    state_tax += sum(r.get('State_tax', 0) for r in retirement_distributions)
+    local_tax += sum(r.get('Local_tax', 0) for r in retirement_distributions)
+    if any(r.get('IRA', False) for r in retirement_distributions):
+        logger.warning("1099-R from an IRA: box 2a taxable amount used as is, Form 8606 is not computed")
+
     def excess_social_security_withheld():
         """Schedule 3 line 11, figured separately for each spouse (W2 'Owner').
         Withholding above the yearly max by a single employer isn't claimable (the employer must refund it),
@@ -291,6 +301,20 @@ def fill_taxes(d, config):
             # here they always go through Schedule D, and without gains line 7 is simply blank
             self.d["7_n"] = False
 
+            # lines 4a/4b: IRA distributions; lines 5a/5b: pensions and annuities (401(k), 403(b), 457(b),
+            # including in-plan Roth rollovers)
+            for line, ira in (('4', True), ('5', False)):
+                entries = [r for r in retirement_distributions if r.get('IRA', False) == ira]
+                self.push_to_dict(f'{line}_a', sum(r['GrossDistribution'] for r in entries))
+                self.push_to_dict(f'{line}_b', sum(r['TaxableAmount'] for r in entries))
+                # box 1 on line 4c/5c: rollover (code G direct rollover, H designated Roth account to Roth IRA)
+                if any(set(r['DistributionCode']) & set('GH') for r in entries):
+                    self.d[f'{line}_c1'] = True
+            if '4_b' in self.d:
+                summary_info[f"{self.key} 4b Taxable IRA distributions"] = self.d['4_b']
+            if '5_b' in self.d:
+                summary_info[f"{self.key} 5b Taxable pensions and annuities"] = self.d['5_b']
+
             if health_savings_account or additional_income:
                 # fill 8889 and schedule 1
                 Form8889().build()
@@ -368,7 +392,7 @@ def fill_taxes(d, config):
             summary_info[f"{self.key} 24 Total Tax"] = self.d['24']
 
             self.push_to_dict('25_a', federal_tax)  # from W2
-            self.push_to_dict('25_b', 0)  # from 1099
+            self.push_to_dict('25_b', retirement_federal_tax)  # from 1099
             # self.push_to_dict('25_c', medicare_tax_stuff)  # from other
             self.push_sum('25_d', ['25_a', '25_b', '25_c'])
 
@@ -1591,9 +1615,12 @@ def fill_taxes(d, config):
             self.push_to_dict('2', forms_state[k_1040].get('2_b', 0))
             self.push_to_dict('3', forms_state[k_1040].get('3_b', 0))
             self.push_to_dict('7', forms_state[k_1040].get('7_value', 0))
+            self.push_to_dict('9', forms_state[k_1040].get('4_b', 0))  # taxable IRA distributions
+            # line 10: taxable pensions and annuities; the line 29 exclusion (age 59 1/2) is not implemented
+            self.push_to_dict('10', forms_state[k_1040].get('5_b', 0))
             # line 16: other income = federal Schedule 1 additional income (1040 line 8), e.g. taxable HSA
             self.push_to_dict('16', forms_state[k_1040].get('8', 0))
-            self.push_sum('17', ['1', '2', '3', '7', '16'])
+            self.push_sum('17', ['1', '2', '3', '7', '9', '10', '16'])
             # line 18: total federal adjustments to income (1040 line 10), e.g. HSA deduction
             self.push_to_dict('18', forms_state[k_1040].get('10', 0))
             self.push_to_dict('19', self.d.get('17', 0) - self.d.get('18', 0))

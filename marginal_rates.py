@@ -125,6 +125,12 @@ def _categories(base_data, base_metrics, config):
         ('Property tax', 'added to Schedule A line 5c / IT-196 line 6',
          lambda data, amount: data.setdefault('Other', []).append({'PropertyTax': amount}), agi),
     ]
+    if base_data.get('1099R'):
+        categories.append(('Roth conversion (401(k) in-plan)', 'new fully taxable 1099-R, code G (1040 line 5b)',
+                           lambda data, amount: data['1099R'].append({
+                               'Payer': 'Marginal', 'GrossDistribution': amount, 'TaxableAmount': amount,
+                               'DistributionCode': 'G'}),
+                           INCOME_HORIZON))
     if base_data.get('1098'):
         categories.append(('Mortgage interest', 'added to the first 1098 payment',
                            _add_mortgage_interest, agi))
