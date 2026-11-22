@@ -90,7 +90,8 @@ def main(years):
     carryover = None
     for year in years:
         data = gather_inputs(year)
-        if carryover is not None:
+        # a 'prior_year' block in input.json wins over the chained carryover (the prior year's input may be example data)
+        if carryover is not None and 'prior_year' not in data:
             data['prior_year'] = carryover
 
         fill_func = FILL_FUNCTIONS[year]

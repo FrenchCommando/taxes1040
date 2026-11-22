@@ -8,6 +8,13 @@
         "occupation": "Student",
         "presidential_election": false
     },
+    "prior_year": {
+        "taxable_income": 1039005.0,
+        "schedule_d_net_short_term": 51055,
+        "schedule_d_net_long_term": 247.0,
+        "schedule_d_loss_deduction": 0,
+        "foreign_tax_credit_carryforward": 153
+    },
     "1098": [
         {
             "Payments": [
@@ -61,12 +68,48 @@
                     "WashSaleValue": 0,
                     "LongShort": "LONG",
                     "FormCode": "D"
+                },
+                {
+                    "SalesDescription": "SOME ETF",
+                    "Shares": "500",
+                    "DateAcquired": "2026/04/15",
+                    "DateSold": "2026/07/20",
+                    "WashSaleCode": "",
+                    "Proceeds": 36000,
+                    "Cost": 26000,
+                    "WashSaleValue": 0,
+                    "LongShort": "SHORT",
+                    "FormCode": "B"
                 }
-            ]
+            ],
+            "Realized1256": 500.99,
+            "Unrealized1256": -88.88
         },
         {
             "Interest": 1050.75,
             "Institution": "Department of the Treasury"
+        },
+        {
+            "Interest": 2.0,
+            "Institution": "Medium BANK USA",
+            "Other Income": 600,
+            "Other Description": "CASHPLUS"
+        },
+        {
+            "Trades": [
+                {
+                    "SalesDescription": "CRYPTO DOLLAR",
+                    "Shares": 50000,
+                    "DateAcquired": "2023/01/01",
+                    "DateSold": "2026/07/04",
+                    "WashSaleCode": "",
+                    "Proceeds": 50000,
+                    "Cost": 50000,
+                    "WashSaleValue": 0,
+                    "LongShort": "LONG",
+                    "FormCode": "F"
+                }
+            ]
         }
     ],
     "1099R": [
@@ -76,6 +119,16 @@
             "GrossDistribution": 40000,
             "TaxableAmount": 40000,
             "DistributionCode": "G",
+            "Federal_tax": 0,
+            "State_tax": 0,
+            "Local_tax": 0
+        },
+        {
+            "Payer": "401k Plan",
+            "Owner": "self",
+            "GrossDistribution": 40000,
+            "TaxableAmount": 0,
+            "DistributionCode": "H",
             "Federal_tax": 0,
             "State_tax": 0,
             "Local_tax": 0
@@ -150,12 +203,36 @@
             {
                 "Date": "2026/04/15",
                 "Amount": 5000.00
+            },
+            {
+                "Date": "2026/06/15",
+                "Amount": 0.00
+            },
+            {
+                "Date": "2026/09/15",
+                "Amount": 0.00
+            },
+            {
+                "Date": "2027/01/15",
+                "Amount": 0.00
             }
         ],
         "State": [
             {
                 "Date": "2026/04/15",
                 "Amount": 2000.00
+            },
+            {
+                "Date": "2026/06/15",
+                "Amount": 0.00
+            },
+            {
+                "Date": "2026/09/15",
+                "Amount": 0.00
+            },
+            {
+                "Date": "2027/01/15",
+                "Amount": 0.00
             }
         ]
     },

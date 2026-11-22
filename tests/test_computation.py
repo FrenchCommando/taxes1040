@@ -135,7 +135,7 @@ class TestRealData(unittest.TestCase):
         carryover = None
         for year in years:
             data = gather_inputs(year)
-            if carryover is not None:
+            if carryover is not None and 'prior_year' not in data:
                 data['prior_year'] = carryover
 
             states, worksheets, summary, carryover = run_fill(year, data)
