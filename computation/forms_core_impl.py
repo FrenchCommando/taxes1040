@@ -114,6 +114,12 @@ def fill_taxes(d, config):
     if any(r.get('IRA', False) for r in retirement_distributions):
         logger.warning("1099-R from an IRA: box 2a taxable amount used as is, Form 8606 is not computed")
 
+    # Form 1099-G entries: Unemployment (box 1), Federal_tax (box 4), State_tax (box 11), Payer, Owner
+    government_payments = d.get('1099G', [])
+    unemployment = sum(g.get('Unemployment', 0) for g in government_payments)
+    government_federal_tax = sum(g.get('Federal_tax', 0) for g in government_payments)
+    state_tax += sum(g.get('State_tax', 0) for g in government_payments)
+
     def excess_social_security_withheld():
         """Schedule 3 line 11, figured separately for each spouse (W2 'Owner').
         Withholding above the yearly max by a single employer isn't claimable (the employer must refund it),
@@ -137,7 +143,7 @@ def fill_taxes(d, config):
     # input flag, which could disagree with the forms actually built
     schedule_d_filed = has_1099
     dividends_qualified = None
-    additional_income = None
+    additional_income = unemployment > 0  # Schedule 1 Part I
     # input keys: health_savings_account (bool), health_savings_account_contributions,
     # health_savings_account_employer_contributions, health_savings_account_distributions
     health_savings_account = d.get('health_savings_account', False)
@@ -392,7 +398,7 @@ def fill_taxes(d, config):
             summary_info[f"{self.key} 24 Total Tax"] = self.d['24']
 
             self.push_to_dict('25_a', federal_tax)  # from W2
-            self.push_to_dict('25_b', retirement_federal_tax)  # from 1099
+            self.push_to_dict('25_b', retirement_federal_tax + government_federal_tax)  # from 1099
             # self.push_to_dict('25_c', medicare_tax_stuff)  # from other
             self.push_sum('25_d', ['25_a', '25_b', '25_c'])
 
@@ -528,6 +534,7 @@ def fill_taxes(d, config):
 
         def build(self):
             self.push_name_ssn()
+            self.push_to_dict('7', unemployment)  # unemployment compensation (1099-G box 1)
             if k_8889 in forms_state:
                 hsa_deduction = forms_state[k_8889].get('13', 0)
                 if hsa_deduction > 0:
@@ -1618,9 +1625,11 @@ def fill_taxes(d, config):
             self.push_to_dict('9', forms_state[k_1040].get('4_b', 0))  # taxable IRA distributions
             # line 10: taxable pensions and annuities; the line 29 exclusion (age 59 1/2) is not implemented
             self.push_to_dict('10', forms_state[k_1040].get('5_b', 0))
-            # line 16: other income = federal Schedule 1 additional income (1040 line 8), e.g. taxable HSA
-            self.push_to_dict('16', forms_state[k_1040].get('8', 0))
-            self.push_sum('17', ['1', '2', '3', '7', '9', '10', '16'])
+            self.push_to_dict('14', unemployment)
+            # line 16: other income = federal Schedule 1 additional income (1040 line 8) not reported on line 14,
+            # e.g. taxable HSA
+            self.push_to_dict('16', forms_state[k_1040].get('8', 0) - unemployment)
+            self.push_sum('17', ['1', '2', '3', '7', '9', '10', '14', '16'])
             # line 18: total federal adjustments to income (1040 line 10), e.g. HSA deduction
             self.push_to_dict('18', forms_state[k_1040].get('10', 0))
             self.push_to_dict('19', self.d.get('17', 0) - self.d.get('18', 0))

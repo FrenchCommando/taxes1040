@@ -23,6 +23,7 @@ Scenarios:
     charitable_nonitemizer      - single, standard deduction + cash gifts ($1,000 cap, DAF excluded)
     mfj_charitable_nonitemizer  - MFJ, standard deduction + cash gifts ($2,000 cap)
     roth_in_plan_conversion     - 401(k) in-plan Roth conversion (1099-R code G) + rollover to Roth IRA (code H)
+    mfj_unemployment_roth_conversion - MFJ, NY unemployment (1099-G) + in-plan Roth conversion
 
 Run: python tests/generate_scenarios_2026.py
 """
@@ -81,6 +82,18 @@ SCENARIOS['roth_in_plan_conversion'] = {
         {"Payer": "401k Plan", "GrossDistribution": 50000, "TaxableAmount": 50000, "DistributionCode": "G",
          "Federal_tax": 5000},
         {"Payer": "401k Plan", "GrossDistribution": 50000, "TaxableAmount": 0, "DistributionCode": "H"},
+    ],
+}
+SCENARIOS['mfj_unemployment_roth_conversion'] = {
+    # NY unemployment (1099-G) on Schedule 1 line 7 / IT-201 line 14, plus a 401(k) in-plan Roth conversion
+    **MFJ,
+    "W2": [BASE_W2, SPOUSE_W2],
+    "1099G": [
+        {"Payer": "NYS Department of Labor", "Owner": "spouse", "Unemployment": 12000,
+         "Federal_tax": 1200, "State_tax": 300},
+    ],
+    "1099R": [
+        {"Payer": "401k Plan", "GrossDistribution": 30000, "TaxableAmount": 30000, "DistributionCode": "G"},
     ],
 }
 SCENARIOS['mfj_charitable_nonitemizer'] = {

@@ -9,7 +9,7 @@ from computation.forms_functions import (
     computation_2025_nyc_mfj,
 )
 from computation.forms_core_impl import fill_taxes
-from computation.form_worksheet_names import k_1040, k_1116, k_6251
+from computation.form_worksheet_names import k_1040, k_1040s1, k_1116, k_6251
 
 CONFIG_2025 = dict(
     year='2025',
@@ -103,6 +103,9 @@ CONFIG_2025 = dict(
             '7_value': '7_a',
             '26': '26_value',
             '28': '28_value',
+        },
+        k_1040s1: {
+            '7': '7_value',  # 2025 added a repaid-unemployment checkbox on line 7
         },
         k_6251: {
             '1a_value': '1_a',  # 2025 split line 1 into 1a (line 14 - senior deduction) and 1b
