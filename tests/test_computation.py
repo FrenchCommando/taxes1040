@@ -131,7 +131,7 @@ class TestRealData(unittest.TestCase):
         from pipeline.fill_taxes import gather_inputs
         from utils.forms_constants import json_extension
 
-        years = ["2023", "2024", "2025"]
+        years = ["2023", "2024", "2025", "2026"]
         carryover = None
         for year in years:
             data = gather_inputs(year)

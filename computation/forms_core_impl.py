@@ -535,6 +535,8 @@ def fill_taxes(d, config):
         def build(self):
             self.push_name_ssn()
             self.push_to_dict('7', unemployment)  # unemployment compensation (1099-G box 1)
+            if unemployment > 0:
+                summary_info[f"{self.key} 7 Unemployment compensation"] = unemployment
             if k_8889 in forms_state:
                 hsa_deduction = forms_state[k_8889].get('13', 0)
                 if hsa_deduction > 0:

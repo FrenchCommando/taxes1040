@@ -1,0 +1,1688 @@
+{
+    "year": "2026",
+    "filing_status": "married_filing_jointly",
+    "method": "numeric (re-runs the tax computation, exact mode)",
+    "baseline": {
+        "agi": 506264.66,
+        "taxable_income": 420568.0531278928,
+        "itemizing": true,
+        "amt": false,
+        "ny_agi": 503979.35,
+        "ny_taxable": 466934.36495087616,
+        "ny_itemizing": true,
+        "federal": 87628.19048362103,
+        "ny_state": 31984.803999135016,
+        "nyc": 17873.975985495963
+    },
+    "marginal_rates": {
+        "W2 Wages": {
+            "note": "added to the first W2 (wages and Medicare wages)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.424074,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.565152
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 81578,
+                    "rates": {
+                        "federal": 0.424203,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.532448
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 81578,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.46318,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.571425
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.358589,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.466834
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 177280,
+                    "rates": {
+                        "federal": 0.408491,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.516736
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 177280,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.358685,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.46693
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.377612,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.485857
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 329271,
+                    "rates": {
+                        "federal": 0.358763,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.467008
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $768,700"
+                },
+                {
+                    "from": 329271,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.378766,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.487011
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.37891,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.48617
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.378959,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.721219
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.378982,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.514242
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.378992,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.170752
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.378998,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.520758
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.379,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.52676
+                    }
+                }
+            ]
+        },
+        "Short-term capital gain": {
+            "note": "new Form 8949 box A trade",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.453074,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.594152
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 81578,
+                    "rates": {
+                        "federal": 0.453203,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.561448
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 81578,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.49218,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.600425
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.387589,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.495834
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 177280,
+                    "rates": {
+                        "federal": 0.437491,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.545736
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 177280,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.387685,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.49593
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.406612,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.514857
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 329271,
+                    "rates": {
+                        "federal": 0.387763,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.496008
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $768,700"
+                },
+                {
+                    "from": 329271,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.407766,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.516011
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.40791,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.51517
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.407959,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.750219
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.407982,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.543242
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.407992,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.199752
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.407998,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.549758
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.408,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.55576
+                    }
+                }
+            ]
+        },
+        "Long-term capital gain": {
+            "note": "new Form 8949 box D trade",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.283709,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.424787
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.283757,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.392002
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.188091,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.296336
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.237944,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.346189
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.257907,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.366152
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.237968,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.346213
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 656599,
+                    "rates": {
+                        "federal": 0.237977,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.345237
+                    },
+                    "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply"
+                },
+                {
+                    "from": 656599,
+                    "to": 819811,
+                    "rates": {
+                        "federal": 0.402737,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.509997
+                    },
+                    "next_knot": "AMT exemption fully phased out (AMTI $1,280,400)"
+                },
+                {
+                    "from": 819811,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.238008,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.345268
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.238005,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.580265
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.238002,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.373262
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.238001,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.029761
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.238,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.37976
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.238,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.38576
+                    }
+                }
+            ]
+        },
+        "Qualified dividends": {
+            "note": "new 1099-DIV, qualified",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.283709,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.424787
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.283757,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.392002
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.188091,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.296336
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.237944,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.346189
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.257907,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.366152
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.237968,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.346213
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 656599,
+                    "rates": {
+                        "federal": 0.237977,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.345237
+                    },
+                    "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply"
+                },
+                {
+                    "from": 656599,
+                    "to": 819811,
+                    "rates": {
+                        "federal": 0.402737,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.509997
+                    },
+                    "next_knot": "AMT exemption fully phased out (AMTI $1,280,400)"
+                },
+                {
+                    "from": 819811,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.238008,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.345268
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.238005,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.580265
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.238002,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.373262
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.238001,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.029761
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.238,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.37976
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.238,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.38576
+                    }
+                }
+            ]
+        },
+        "Ordinary dividends (non-qualified)": {
+            "note": "new 1099-DIV, non-qualified",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.453074,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.594152
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 81578,
+                    "rates": {
+                        "federal": 0.453203,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.561448
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 81578,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.49218,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.600425
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.387589,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.495834
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 177280,
+                    "rates": {
+                        "federal": 0.437491,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.545736
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 177280,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.387685,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.49593
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.406612,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.514857
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 329271,
+                    "rates": {
+                        "federal": 0.387763,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.496008
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $768,700"
+                },
+                {
+                    "from": 329271,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.407766,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.516011
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.40791,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.51517
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.407959,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.750219
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.407982,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.543242
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.407992,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.199752
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.407998,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.549758
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.408,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.55576
+                    }
+                }
+            ]
+        },
+        "Interest income": {
+            "note": "new 1099-INT",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.453074,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.594152
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 81578,
+                    "rates": {
+                        "federal": 0.453203,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.561448
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 81578,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.49218,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.600425
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.387589,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.495834
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 177280,
+                    "rates": {
+                        "federal": 0.437491,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.545736
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 177280,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.387685,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.49593
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.406612,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.514857
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 329271,
+                    "rates": {
+                        "federal": 0.387763,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.496008
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $768,700"
+                },
+                {
+                    "from": 329271,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.407766,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.516011
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.40791,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.51517
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.407959,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.750219
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.407982,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.543242
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.407992,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.199752
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.407998,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.549758
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.408,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.55576
+                    }
+                }
+            ]
+        },
+        "1256 contracts": {
+            "note": "Form 6781 realized gain (60% long-term / 40% short-term)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.351455,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.492533
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.351545,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.45979
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.255924,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.364169
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 190076,
+                    "rates": {
+                        "federal": 0.305792,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.414037
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 190076,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.317788,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.426033
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.339391,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.447636
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 435677,
+                    "rates": {
+                        "federal": 0.317857,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.426102
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 435677,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.297922,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.406167
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 767877,
+                    "rates": {
+                        "federal": 0.297942,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.405202
+                    },
+                    "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT: gains start to fill the 15% band (ordinary $613,700); AMT starts to apply"
+                },
+                {
+                    "from": 767877,
+                    "to": 819811,
+                    "rates": {
+                        "federal": 0.409789,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.517049
+                    },
+                    "next_knot": "AMT exemption fully phased out (AMTI $1,280,400)"
+                },
+                {
+                    "from": 819811,
+                    "to": 982124,
+                    "rates": {
+                        "federal": 0.270004,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.377264
+                    },
+                    "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT: gains start to fill the 15% band (ordinary $613,700); AMT stops applying"
+                },
+                {
+                    "from": 982124,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.305971,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.413231
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.30598,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.64824
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.305991,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.441251
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.305996,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.097756
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.305999,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.447759
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.306,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.45376
+                    }
+                }
+            ]
+        },
+        "HSA contribution": {
+            "note": "Form 8889, up to the remaining limit ($4,400)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 1265,
+                    "rates": {
+                        "federal": -0.415167,
+                        "ny_state": -0.090237,
+                        "nyc": -0.05106,
+                        "combined": -0.556464
+                    },
+                    "next_knot": "SALT cap phaseout begins (AGI $505,000)"
+                },
+                {
+                    "from": 1265,
+                    "to": 2470,
+                    "rates": {
+                        "federal": -0.319538,
+                        "ny_state": -0.090253,
+                        "nyc": -0.051069,
+                        "combined": -0.46086
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $403,550"
+                },
+                {
+                    "from": 2470,
+                    "to": null,
+                    "rates": {
+                        "federal": -0.239849,
+                        "ny_state": -0.090273,
+                        "nyc": -0.05108,
+                        "combined": -0.381202
+                    }
+                }
+            ]
+        },
+        "Charitable contributions": {
+            "note": "new cash gift (Schedule A line 11, IT-196 line 16)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 2031,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.04145,
+                        "nyc": -0.023454,
+                        "combined": -0.064904
+                    },
+                    "next_knot": "Charitable gifts reach the 0.5% AGI floor"
+                },
+                {
+                    "from": 2031,
+                    "to": 4880,
+                    "rates": {
+                        "federal": -0.318755,
+                        "ny_state": -0.04145,
+                        "nyc": -0.023454,
+                        "combined": -0.383659
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $403,550"
+                },
+                {
+                    "from": 4880,
+                    "to": 197030,
+                    "rates": {
+                        "federal": -0.239067,
+                        "ny_state": -0.04145,
+                        "nyc": -0.023454,
+                        "combined": -0.303971
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $211,400"
+                },
+                {
+                    "from": 197030,
+                    "to": 237537,
+                    "rates": {
+                        "federal": -0.219144,
+                        "ny_state": -0.04145,
+                        "nyc": -0.023454,
+                        "combined": -0.284048
+                    },
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                },
+                {
+                    "from": 237537,
+                    "to": 307630,
+                    "rates": {
+                        "federal": -0.219144,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.278904
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $100,800"
+                },
+                {
+                    "from": 307630,
+                    "to": 309530,
+                    "rates": {
+                        "federal": -0.119533,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.179293
+                    },
+                    "next_knot": "Gains start to fill the 0% band (ordinary taxable $98,900)"
+                },
+                {
+                    "from": 309530,
+                    "to": 323699,
+                    "rates": {
+                        "federal": -0.26895,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.32871
+                    },
+                    "next_knot": "0% -> 15% capital gain rate at taxable $98,900"
+                },
+                {
+                    "from": 323699,
+                    "to": 383630,
+                    "rates": {
+                        "federal": -0.119533,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.179293
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $24,800"
+                },
+                {
+                    "from": 383630,
+                    "to": 408430,
+                    "rates": {
+                        "federal": -0.099611,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.159371
+                    },
+                    "next_knot": "Ordinary taxable income reaches zero"
+                },
+                {
+                    "from": 408430,
+                    "to": 504682,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.036306,
+                        "nyc": -0.023454,
+                        "combined": -0.05976
+                    },
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                },
+                {
+                    "from": 504682,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.033281,
+                        "nyc": -0.023454,
+                        "combined": -0.056735
+                    }
+                }
+            ]
+        },
+        "Property tax": {
+            "note": "added to Schedule A line 5c / IT-196 line 6",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 238331,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.041312,
+                        "nyc": -0.023376,
+                        "combined": -0.064688
+                    },
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                },
+                {
+                    "from": 238331,
+                    "to": 505625,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.036286,
+                        "nyc": -0.023441,
+                        "combined": -0.059727
+                    },
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                },
+                {
+                    "from": 505625,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": -0.03327,
+                        "nyc": -0.023446,
+                        "combined": -0.056716
+                    }
+                }
+            ]
+        },
+        "Roth conversion (401(k) in-plan)": {
+            "note": "new fully taxable 1099-R, code G (1040 line 5b)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 21021,
+                    "rates": {
+                        "federal": 0.415074,
+                        "ny_state": 0.090097,
+                        "nyc": 0.050981,
+                        "combined": 0.556152
+                    },
+                    "next_knot": "NY itemized deduction adjustment reaches 50% (NYAGI $525,000)"
+                },
+                {
+                    "from": 21021,
+                    "to": 81578,
+                    "rates": {
+                        "federal": 0.415203,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.523448
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $512,450"
+                },
+                {
+                    "from": 81578,
+                    "to": 100069,
+                    "rates": {
+                        "federal": 0.45418,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.562425
+                    },
+                    "next_knot": "SALT cap reaches the $10,000 floor (AGI $606,333)"
+                },
+                {
+                    "from": 100069,
+                    "to": 163111,
+                    "rates": {
+                        "federal": 0.349589,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.457834
+                    },
+                    "next_knot": "15% -> 20% capital gain rate at taxable $613,700"
+                },
+                {
+                    "from": 163111,
+                    "to": 177280,
+                    "rates": {
+                        "federal": 0.399491,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.507736
+                    },
+                    "next_knot": "Gains start to fill the 15% band (ordinary taxable $613,700)"
+                },
+                {
+                    "from": 177280,
+                    "to": 262435,
+                    "rates": {
+                        "federal": 0.349685,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.45793
+                    },
+                    "next_knot": "IRC 68 itemized deduction limitation begins (income before deductions over $768,700)"
+                },
+                {
+                    "from": 262435,
+                    "to": 318111,
+                    "rates": {
+                        "federal": 0.368612,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.476857
+                    },
+                    "next_knot": "IRC 68 limitation reaches 2/37 of all itemized deductions (income over $768,700 exceeds them)"
+                },
+                {
+                    "from": 318111,
+                    "to": 329271,
+                    "rates": {
+                        "federal": 0.349763,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.458008
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $768,700"
+                },
+                {
+                    "from": 329271,
+                    "to": 496021,
+                    "rates": {
+                        "federal": 0.369766,
+                        "ny_state": 0.069129,
+                        "nyc": 0.039116,
+                        "combined": 0.478011
+                    },
+                    "next_knot": "NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,073"
+                },
+                {
+                    "from": 496021,
+                    "to": 1667421,
+                    "rates": {
+                        "federal": 0.36991,
+                        "ny_state": 0.0685,
+                        "nyc": 0.03876,
+                        "combined": 0.47717
+                    },
+                    "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
+                },
+                {
+                    "from": 1667421,
+                    "to": 1701371,
+                    "rates": {
+                        "federal": 0.369959,
+                        "ny_state": 1.3035,
+                        "nyc": 0.03876,
+                        "combined": 1.712219
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $2,205,350)"
+                },
+                {
+                    "from": 1701371,
+                    "to": 4512071,
+                    "rates": {
+                        "federal": 0.369982,
+                        "ny_state": 0.0965,
+                        "nyc": 0.03876,
+                        "combined": 0.505242
+                    },
+                    "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$10,433"
+                },
+                {
+                    "from": 4512071,
+                    "to": 4546021,
+                    "rates": {
+                        "federal": 0.369992,
+                        "ny_state": 0.753,
+                        "nyc": 0.03876,
+                        "combined": 1.161752
+                    },
+                    "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
+                },
+                {
+                    "from": 4546021,
+                    "to": 24512071,
+                    "rates": {
+                        "federal": 0.369998,
+                        "ny_state": 0.103,
+                        "nyc": 0.03876,
+                        "combined": 0.511758
+                    },
+                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                },
+                {
+                    "from": 24512071,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.37,
+                        "ny_state": 0.109,
+                        "nyc": 0.03876,
+                        "combined": 0.51776
+                    }
+                }
+            ]
+        },
+        "Mortgage interest": {
+            "note": "added to the first 1098 payment",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": 3743,
+                    "rates": {
+                        "federal": -0.242658,
+                        "ny_state": -0.041006,
+                        "nyc": -0.023203,
+                        "combined": -0.306867
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $403,550"
+                },
+                {
+                    "from": 3743,
+                    "to": 238331,
+                    "rates": {
+                        "federal": -0.181993,
+                        "ny_state": -0.041317,
+                        "nyc": -0.023379,
+                        "combined": -0.246689
+                    },
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                },
+                {
+                    "from": 238331,
+                    "to": 256151,
+                    "rates": {
+                        "federal": -0.181993,
+                        "ny_state": -0.036272,
+                        "nyc": -0.023432,
+                        "combined": -0.241697
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $211,400"
+                },
+                {
+                    "from": 256151,
+                    "to": 401435,
+                    "rates": {
+                        "federal": -0.166827,
+                        "ny_state": -0.036283,
+                        "nyc": -0.023439,
+                        "combined": -0.226549
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $100,800"
+                },
+                {
+                    "from": 401435,
+                    "to": 403931,
+                    "rates": {
+                        "federal": -0.090997,
+                        "ny_state": -0.03629,
+                        "nyc": -0.023443,
+                        "combined": -0.15073
+                    },
+                    "next_knot": "Gains start to fill the 0% band (ordinary taxable $98,900)"
+                },
+                {
+                    "from": 403931,
+                    "to": 422543,
+                    "rates": {
+                        "federal": -0.204743,
+                        "ny_state": -0.03629,
+                        "nyc": -0.023444,
+                        "combined": -0.264477
+                    },
+                    "next_knot": "0% -> 15% capital gain rate at taxable $98,900"
+                },
+                {
+                    "from": 422543,
+                    "to": 501269,
+                    "rates": {
+                        "federal": -0.090997,
+                        "ny_state": -0.036293,
+                        "nyc": -0.023445,
+                        "combined": -0.150735
+                    },
+                    "next_knot": "Federal bracket at ordinary taxable income $24,800"
+                },
+                {
+                    "from": 501269,
+                    "to": 505625,
+                    "rates": {
+                        "federal": -0.075831,
+                        "ny_state": -0.036295,
+                        "nyc": -0.023446,
+                        "combined": -0.135572
+                    },
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                },
+                {
+                    "from": 505625,
+                    "to": null,
+                    "rates": {
+                        "federal": -0.075831,
+                        "ny_state": -0.03327,
+                        "nyc": -0.023446,
+                        "combined": -0.132547
+                    }
+                }
+            ]
+        },
+        "Foreign tax paid": {
+            "note": "added to the 1099 that reports foreign tax (Form 1116)",
+            "segments": [
+                {
+                    "from": 0,
+                    "to": null,
+                    "rates": {
+                        "federal": 0.0,
+                        "ny_state": 0.0,
+                        "nyc": 0.0,
+                        "combined": 0.0
+                    }
+                }
+            ]
+        }
+    }
+}

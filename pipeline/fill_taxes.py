@@ -105,4 +105,5 @@ def main(years):
 
 
 if __name__ == "__main__":
-    main(["2023", "2024", "2025"])
+    # 2026 is JSON only (no PDFs yet), so it is here but not in main.py all_years
+    main(["2023", "2024", "2025", "2026"])

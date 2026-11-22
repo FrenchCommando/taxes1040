@@ -1,6 +1,7 @@
 {
     "Federal/f1040 Filing status": "married_filing_jointly",
     "Federal/f1040 5b Taxable pensions and annuities": 30000,
+    "Federal/f1040s1 7 Unemployment compensation": 12000,
     "Federal/f1040 9 Total income": 312000,
     "Federal/f1040 11 adjusted gross income": 312000,
     "SALTDeduction 10 SALT deduction": 18800,
