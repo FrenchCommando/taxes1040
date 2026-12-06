@@ -422,12 +422,90 @@ def computation_2026_mfj(amount):
     return 206_583.50 + (amount - 768_700) * 0.37
 
 
-# 2026 NY / NYC: PROVISIONAL - the 2026 IT-201-I rate schedules are not published yet.
-# These reuse the 2025 schedules; NY's FY2026 budget cut the lower brackets for 2026,
-# so the real 2026 tables will differ. Replace once the official instructions are out.
-computation_2026_ny = computation_2025_ny
-computation_2026_ny_recapture = computation_2025_ny_recapture
+# 2026 NY / NYC: IT-2105-I (2026) rate schedules (page 10) and tax computation worksheets 1-11 (pages 3-5).
+# The five lowest NYS brackets dropped 0.1 percentage point (3.90%-5.90%); NYC rates are unchanged.
+
+def computation_2026_ny(amount):
+    if amount <= 8_500:
+        return amount * 0.039
+    if amount <= 11_700:
+        return 332 + (amount - 8_500) * 0.044
+    if amount <= 13_900:
+        return 473 + (amount - 11_700) * 0.05_15
+    if amount <= 80_650:
+        return 586 + (amount - 13_900) * 0.05_40
+    if amount <= 215_400:
+        return 4_191 + (amount - 80_650) * 0.059
+    if amount <= 1_077_550:
+        return 12_141 + (amount - 215_400) * 0.06_85
+    if amount <= 5_000_000:
+        return 71_198 + (amount - 1_077_550) * 0.09_65
+    if amount <= 25_000_000:
+        return 449_714 + (amount - 5_000_000) * 0.10_30
+    return 2_509_714 + (amount - 25_000_000) * 0.10_90
+
+
+def computation_2026_ny_recapture(amount, gross, exact=False):
+    # IT-2105-I (2026) tax computation worksheets 7-11 (single and married filing separately)
+    # recapture triggers on AGI (gross), not taxable income (amount)
+    if gross <= 107_650:
+        return 0
+    if gross > 25_000_000:
+        # worksheet 11: flat 10.9% of taxable income
+        return 0.10_90 * amount - computation_2026_ny(amount=amount)
+    if amount <= 215_400:
+        tax = computation_2026_ny(amount=amount)
+        if gross >= 157_650:
+            return 0.059 * amount - tax
+        return (0.059 * amount - tax) * _phase_in_fraction((gross - 107_650) / 50_000, exact)
+    if amount <= 1_077_550:
+        return 567 + 2_047 * _phase_in_fraction(min(50_000, gross - 215_400) / 50_000, exact)
+    if amount <= 5_000_000:
+        return 2_614 + 30_172 * _phase_in_fraction(min(50_000, gross - 1_077_550) / 50_000, exact)
+    return 32_786 + 32_500 * _phase_in_fraction(min(50_000, gross - 5_000_000) / 50_000, exact)
+
+
+def computation_2026_ny_mfj(amount):
+    if amount <= 17_150:
+        return amount * 0.039
+    if amount <= 23_600:
+        return 669 + (amount - 17_150) * 0.044
+    if amount <= 27_900:
+        return 953 + (amount - 23_600) * 0.05_15
+    if amount <= 161_550:
+        return 1_174 + (amount - 27_900) * 0.05_40
+    if amount <= 323_200:
+        return 8_391 + (amount - 161_550) * 0.059
+    if amount <= 2_155_350:
+        return 17_928 + (amount - 323_200) * 0.06_85
+    if amount <= 5_000_000:
+        return 143_430 + (amount - 2_155_350) * 0.09_65
+    if amount <= 25_000_000:
+        return 417_939 + (amount - 5_000_000) * 0.10_30
+    return 2_477_939 + (amount - 25_000_000) * 0.10_90
+
+
+def computation_2026_ny_recapture_mfj(amount, gross, exact=False):
+    # IT-2105-I (2026) tax computation worksheets 1-6 (married filing jointly / qualifying surviving spouse)
+    # recapture triggers on AGI (gross), not taxable income (amount)
+    if gross <= 107_650:
+        return 0
+    if gross > 25_000_000:
+        # worksheet 6: flat 10.9% of taxable income
+        return 0.10_90 * amount - computation_2026_ny_mfj(amount=amount)
+    if amount <= 161_550:
+        tax = computation_2026_ny_mfj(amount=amount)
+        if gross >= 157_650:
+            return 0.054 * amount - tax
+        return (0.054 * amount - tax) * _phase_in_fraction((gross - 107_650) / 50_000, exact)
+    if amount <= 323_200:
+        return 333 + 807 * _phase_in_fraction(min(50_000, gross - 161_550) / 50_000, exact)
+    if amount <= 2_155_350:
+        return 1_140 + 3_071 * _phase_in_fraction(min(50_000, gross - 323_200) / 50_000, exact)
+    if amount <= 5_000_000:
+        return 4_211 + 60_350 * _phase_in_fraction(min(50_000, gross - 2_155_350) / 50_000, exact)
+    return 64_561 + 32_500 * _phase_in_fraction(min(50_000, gross - 5_000_000) / 50_000, exact)
+
+
 computation_2026_nyc = computation_2025_nyc
-computation_2026_ny_mfj = computation_2025_ny_mfj
-computation_2026_ny_recapture_mfj = computation_2025_ny_recapture_mfj
 computation_2026_nyc_mfj = computation_2025_nyc_mfj

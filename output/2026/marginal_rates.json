@@ -163,17 +163,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.378998,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.520758
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.379,
@@ -332,17 +332,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.407998,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.549758
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.408,
@@ -490,17 +490,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.238,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.37976
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.238,
@@ -648,17 +648,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.238,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.37976
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.238,
@@ -817,17 +817,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.407998,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.549758
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.408,
@@ -986,17 +986,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.407998,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.549758
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.408,
@@ -1177,17 +1177,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.305999,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.447759
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.306,
@@ -1280,16 +1280,16 @@
                         "nyc": -0.023454,
                         "combined": -0.284048
                     },
-                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$3,071"
                 },
                 {
                     "from": 237537,
                     "to": 307630,
                     "rates": {
                         "federal": -0.219144,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.278904
+                        "combined": -0.278299
                     },
                     "next_knot": "Federal bracket at ordinary taxable income $100,800"
                 },
@@ -1298,9 +1298,9 @@
                     "to": 309530,
                     "rates": {
                         "federal": -0.119533,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.179293
+                        "combined": -0.178688
                     },
                     "next_knot": "Gains start to fill the 0% band (ordinary taxable $98,900)"
                 },
@@ -1309,9 +1309,9 @@
                     "to": 323699,
                     "rates": {
                         "federal": -0.26895,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.32871
+                        "combined": -0.328105
                     },
                     "next_knot": "0% -> 15% capital gain rate at taxable $98,900"
                 },
@@ -1320,9 +1320,9 @@
                     "to": 383630,
                     "rates": {
                         "federal": -0.119533,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.179293
+                        "combined": -0.178688
                     },
                     "next_knot": "Federal bracket at ordinary taxable income $24,800"
                 },
@@ -1331,9 +1331,9 @@
                     "to": 408430,
                     "rates": {
                         "federal": -0.099611,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.159371
+                        "combined": -0.158766
                     },
                     "next_knot": "Ordinary taxable income reaches zero"
                 },
@@ -1342,20 +1342,20 @@
                     "to": 504682,
                     "rates": {
                         "federal": 0.0,
-                        "ny_state": -0.036306,
+                        "ny_state": -0.035701,
                         "nyc": -0.023454,
-                        "combined": -0.05976
+                        "combined": -0.059155
                     },
-                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$807"
                 },
                 {
                     "from": 504682,
                     "to": null,
                     "rates": {
                         "federal": 0.0,
-                        "ny_state": -0.033281,
+                        "ny_state": -0.032676,
                         "nyc": -0.023454,
-                        "combined": -0.056735
+                        "combined": -0.05613
                     }
                 }
             ]
@@ -1372,27 +1372,27 @@
                         "nyc": -0.023376,
                         "combined": -0.064688
                     },
-                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$3,071"
                 },
                 {
                     "from": 238331,
                     "to": 505625,
                     "rates": {
                         "federal": 0.0,
-                        "ny_state": -0.036286,
+                        "ny_state": -0.035681,
                         "nyc": -0.023441,
-                        "combined": -0.059727
+                        "combined": -0.059122
                     },
-                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$807"
                 },
                 {
                     "from": 505625,
                     "to": null,
                     "rates": {
                         "federal": 0.0,
-                        "ny_state": -0.03327,
+                        "ny_state": -0.032665,
                         "nyc": -0.023446,
-                        "combined": -0.056716
+                        "combined": -0.056111
                     }
                 }
             ]
@@ -1545,17 +1545,17 @@
                 },
                 {
                     "from": 4546021,
-                    "to": 24512071,
+                    "to": 24496021,
                     "rates": {
                         "federal": 0.369998,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
                         "combined": 0.511758
                     },
-                    "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$150,000"
+                    "next_knot": "NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904"
                 },
                 {
-                    "from": 24512071,
+                    "from": 24496021,
                     "to": null,
                     "rates": {
                         "federal": 0.37,
@@ -1589,16 +1589,16 @@
                         "nyc": -0.023379,
                         "combined": -0.246689
                     },
-                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$2,747"
+                    "next_knot": "NY bracket at taxable $323,200; cliff: tax -$3,071"
                 },
                 {
                     "from": 238331,
                     "to": 256151,
                     "rates": {
                         "federal": -0.181993,
-                        "ny_state": -0.036272,
+                        "ny_state": -0.035667,
                         "nyc": -0.023432,
-                        "combined": -0.241697
+                        "combined": -0.241092
                     },
                     "next_knot": "Federal bracket at ordinary taxable income $211,400"
                 },
@@ -1607,9 +1607,9 @@
                     "to": 401435,
                     "rates": {
                         "federal": -0.166827,
-                        "ny_state": -0.036283,
+                        "ny_state": -0.035678,
                         "nyc": -0.023439,
-                        "combined": -0.226549
+                        "combined": -0.225944
                     },
                     "next_knot": "Federal bracket at ordinary taxable income $100,800"
                 },
@@ -1618,9 +1618,9 @@
                     "to": 403931,
                     "rates": {
                         "federal": -0.090997,
-                        "ny_state": -0.03629,
+                        "ny_state": -0.035685,
                         "nyc": -0.023443,
-                        "combined": -0.15073
+                        "combined": -0.150125
                     },
                     "next_knot": "Gains start to fill the 0% band (ordinary taxable $98,900)"
                 },
@@ -1629,9 +1629,9 @@
                     "to": 422543,
                     "rates": {
                         "federal": -0.204743,
-                        "ny_state": -0.03629,
+                        "ny_state": -0.035686,
                         "nyc": -0.023444,
-                        "combined": -0.264477
+                        "combined": -0.263873
                     },
                     "next_knot": "0% -> 15% capital gain rate at taxable $98,900"
                 },
@@ -1640,9 +1640,9 @@
                     "to": 501269,
                     "rates": {
                         "federal": -0.090997,
-                        "ny_state": -0.036293,
+                        "ny_state": -0.035688,
                         "nyc": -0.023445,
-                        "combined": -0.150735
+                        "combined": -0.15013
                     },
                     "next_knot": "Federal bracket at ordinary taxable income $24,800"
                 },
@@ -1651,20 +1651,20 @@
                     "to": 505625,
                     "rates": {
                         "federal": -0.075831,
-                        "ny_state": -0.036295,
+                        "ny_state": -0.03569,
                         "nyc": -0.023446,
-                        "combined": -0.135572
+                        "combined": -0.134967
                     },
-                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$808"
+                    "next_knot": "NY bracket at taxable $161,550; cliff: tax -$807"
                 },
                 {
                     "from": 505625,
                     "to": null,
                     "rates": {
                         "federal": -0.075831,
-                        "ny_state": -0.03327,
+                        "ny_state": -0.032665,
                         "nyc": -0.023446,
-                        "combined": -0.132547
+                        "combined": -0.131942
                     }
                 }
             ]

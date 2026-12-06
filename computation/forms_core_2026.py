@@ -6,8 +6,10 @@ New 2026 law (OBBBA): AMT exemption phaseout at 50% from $500k/$1M, non-itemizer
 deduction (IRC 170(p)), 0.5% AGI floor on itemized charitable gifts (IRC 170(b)(1)(I)),
 itemized deduction limitation for the 37% bracket (IRC 68, 2/37 reduction).
 
-PROVISIONAL: the 2026 forms and instructions are not final, so field names and field_maps are
-the 2025 ones, and NY/NYC values are 2025 placeholders. See forms/2026/notes.md.
+PROVISIONAL: the 2026 federal/NY return forms and IT-196-I are not final, so field names,
+field_maps, and ny_itemized_deduction_threshold are the 2025 ones. NYS/NYC rate schedules,
+recapture worksheets, standard deductions, and NYC school credits come from IT-2105-I (2026).
+See forms/2026/notes.md.
 """
 from computation.forms_functions import (
     computation_2026,
@@ -58,7 +60,8 @@ CONFIG_2026 = dict(
     social_security_max_withholding=11_439.00,  # 6.2% of the $184,500 wage base (Pub 15 2026), per person
     additional_medicare_threshold=200_000,
     niit_threshold=200_000,
-    # NY / NYC: PROVISIONAL 2025 values until the 2026 IT-201-I / IT-196-I are published
+    # NY / NYC: rates, standard deduction, and NYC school credits from IT-2105-I (2026);
+    # ny_itemized_deduction_threshold is provisional (2025) until 2026 IT-196-I is published
     ny_standard_deduction=8_000,
     ny_itemized_deduction_threshold=340_700,
     ny_itemized_adjustment_start=100_000,
@@ -89,7 +92,7 @@ CONFIG_2026 = dict(
             tips_overtime_phaseout_start=300_000,
             car_loan_phaseout_start=200_000,
             senior_phaseout_start=150_000,
-            # NY / NYC: PROVISIONAL 2025 values
+            # NY / NYC: IT-2105-I (2026); ny_itemized_deduction_threshold provisional (2025)
             ny_standard_deduction=16_050,
             ny_itemized_deduction_threshold=408_850,
             ny_itemized_adjustment_start=200_000,

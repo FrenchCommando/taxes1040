@@ -1,8 +1,9 @@
 # 2026 Key Numbers (PROVISIONAL year)
 
-Status as of 2026-11-15: the federal computation is done from the final IRS numbers. The forms, field
-mapping and NY are not final. There are no blank PDFs or `.keys` here yet, and `2026` is not in
-`main.py` `all_years`.
+Status as of 2026-12-06: the federal computation (Rev. Proc. 2025-32 / 2025-19) and NYS/NYC tax rate
+schedules, recapture worksheets, standard deductions, and NYC school credits (IT-2105-I 2026) are in.
+The return forms, field mapping, and 2026 IT-196-I are not final yet: there are no blank PDFs or `.keys`
+here yet, and `2026` is not in `main.py` `all_years`.
 
 ## Federal (final)
 
@@ -37,8 +38,8 @@ New rules in `forms_core_impl.py`, gated by config keys, so 2024/2025 are unchan
   `forms/2026/` and the `.fields` files exist. `trades_per_page_limit` is also the 2025 value.
 - **Non-itemizer charitable deduction for AMT**: Form 6251 line 1b is computed after it (treated as allowed
   for AMT, like the 2025 senior deduction); check against the 2026 Form 6251.
-- **NY / NYC.** All NY values and the rate/recapture/NYC schedules are 2025 copies
-  (`computation_2026_ny* = computation_2025_ny*` in `forms_functions.py`). NY's FY2026 budget cut the
-  lower brackets for 2026, so NY tax will be overstated for lower brackets until the real IT-201-I
-  tables are in. NY treatment of the new federal charitable floor / IRC 68 is not known yet; IT-196
-  keeps the 2025 logic.
+- **NY / NYC.** NYS rate schedules (five lowest brackets cut 0.1% to 3.90%–5.90%), recapture
+  worksheets 1–11, standard deductions ($8,000 / $16,050), NYC rate schedules, and NYC school tax
+  credits are updated from the official **IT-2105-I (2026)**. Still provisional until 2026 IT-196-I is
+  published: `ny_itemized_deduction_threshold` ($340,700 / $408,850, 2025 values) and NY's treatment of
+  the new federal charitable floor / IRC 68 limitation.

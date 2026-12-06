@@ -25,11 +25,11 @@
     "ny/it196_fill_in 49 NY State Itemized Deductions": 0,
     "ny/it201_fill_in 34 Standard/Itemized deduction": 8000,
     "ny/it201_fill_in 37 Taxable income": 192000,
-    "ny/it201_fill_in 39 Tax pre-Recapture": 10952.0,
-    "ny/it201_fill_in 39 Tax post-Recapture": 11520.0,
-    "ny/it201_fill_in 46 Total New York State taxes": 11520.0,
+    "ny/it201_fill_in 39 Tax pre-Recapture": 10760.65,
+    "ny/it201_fill_in 39 Tax post-Recapture": 11328.0,
+    "ny/it201_fill_in 46 Total New York State taxes": 11328.0,
     "ny/it201_fill_in 58 Total New York City and Yonkers taxes / surcharges and MCTMT": 7317.0,
-    "ny/it201_fill_in 61 Total New York State, New York City, Yonkers, and sales or use taxes, MCTMT, and voluntary contributions": 18837.0,
+    "ny/it201_fill_in 61 Total New York State, New York City, Yonkers, and sales or use taxes, MCTMT, and voluntary contributions": 18645.0,
     "ny/it201_fill_in 76 Total Payments": 10494.0,
-    "ny/it201_fill_in 80 owe": 8343.0
+    "ny/it201_fill_in 80 owe": 8151.0
 }

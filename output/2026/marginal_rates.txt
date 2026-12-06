@@ -17,8 +17,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       37.90%   130.35%     3.88%   172.12%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       37.90%     9.65%     3.88%    51.42%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       37.90%    75.30%     3.88%   117.08%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      37.90%    10.30%     3.88%    52.08%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             37.90%    10.90%     3.88%    52.68%
+    $4,546,021 - $24,496,021      37.90%    10.30%     3.88%    52.08%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             37.90%    10.90%     3.88%    52.68%
 
   Short-term capital gain:  (new Form 8949 box A trade)
     Additional                    Federal   NY State        NYC   Combined
@@ -35,8 +35,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       40.80%    75.30%     3.88%   119.98%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      40.80%    10.30%     3.88%    54.98%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             40.80%    10.90%     3.88%    55.58%
+    $4,546,021 - $24,496,021      40.80%    10.30%     3.88%    54.98%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             40.80%    10.90%     3.88%    55.58%
 
   Long-term capital gain:  (new Form 8949 box D trade)
     Additional                    Federal   NY State        NYC   Combined
@@ -52,8 +52,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       23.80%   130.35%     3.88%   158.03%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       23.80%     9.65%     3.88%    37.33%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       23.80%    75.30%     3.88%   102.98%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      23.80%    10.30%     3.88%    37.98%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             23.80%    10.90%     3.88%    38.58%
+    $4,546,021 - $24,496,021      23.80%    10.30%     3.88%    37.98%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             23.80%    10.90%     3.88%    38.58%
 
   Qualified dividends:  (new 1099-DIV, qualified)
     Additional                    Federal   NY State        NYC   Combined
@@ -69,8 +69,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       23.80%   130.35%     3.88%   158.03%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       23.80%     9.65%     3.88%    37.33%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       23.80%    75.30%     3.88%   102.98%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      23.80%    10.30%     3.88%    37.98%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             23.80%    10.90%     3.88%    38.58%
+    $4,546,021 - $24,496,021      23.80%    10.30%     3.88%    37.98%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             23.80%    10.90%     3.88%    38.58%
 
   Ordinary dividends (non-qualified):  (new 1099-DIV, non-qualified)
     Additional                    Federal   NY State        NYC   Combined
@@ -87,8 +87,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       40.80%    75.30%     3.88%   119.98%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      40.80%    10.30%     3.88%    54.98%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             40.80%    10.90%     3.88%    55.58%
+    $4,546,021 - $24,496,021      40.80%    10.30%     3.88%    54.98%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             40.80%    10.90%     3.88%    55.58%
 
   Interest income:  (new 1099-INT)
     Additional                    Federal   NY State        NYC   Combined
@@ -105,8 +105,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       40.80%    75.30%     3.88%   119.98%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      40.80%    10.30%     3.88%    54.98%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             40.80%    10.90%     3.88%    55.58%
+    $4,546,021 - $24,496,021      40.80%    10.30%     3.88%    54.98%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             40.80%    10.90%     3.88%    55.58%
 
   1256 contracts:  (Form 6781 realized gain (60% long-term / 40% short-term))
     Additional                    Federal   NY State        NYC   Combined
@@ -125,8 +125,8 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       30.60%   130.35%     3.88%   164.82%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       30.60%     9.65%     3.88%    44.13%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       30.60%    75.30%     3.88%   109.78%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      30.60%    10.30%     3.88%    44.78%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             30.60%    10.90%     3.88%    45.38%
+    $4,546,021 - $24,496,021      30.60%    10.30%     3.88%    44.78%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             30.60%    10.90%     3.88%    45.38%
 
   HSA contribution:  (Form 8889, up to the remaining limit ($4,400))
     Additional           Federal   NY State        NYC   Combined
@@ -139,20 +139,20 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $0 - $2,031               0.00%    -4.15%    -2.35%    -6.49%  <- Charitable gifts reach the 0.5% AGI floor
     $2,031 - $4,880         -31.88%    -4.15%    -2.35%   -38.37%  <- Federal bracket at ordinary taxable income $403,550
     $4,880 - $197,030       -23.91%    -4.15%    -2.35%   -30.40%  <- Federal bracket at ordinary taxable income $211,400
-    $197,030 - $237,537     -21.91%    -4.15%    -2.35%   -28.40%  <- NY bracket at taxable $323,200; cliff: tax -$2,747
-    $237,537 - $307,630     -21.91%    -3.63%    -2.35%   -27.89%  <- Federal bracket at ordinary taxable income $100,800
-    $307,630 - $309,530     -11.95%    -3.63%    -2.35%   -17.93%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
-    $309,530 - $323,699     -26.90%    -3.63%    -2.35%   -32.87%  <- 0% -> 15% capital gain rate at taxable $98,900
-    $323,699 - $383,630     -11.95%    -3.63%    -2.35%   -17.93%  <- Federal bracket at ordinary taxable income $24,800
-    $383,630 - $408,430      -9.96%    -3.63%    -2.35%   -15.94%  <- Ordinary taxable income reaches zero
-    $408,430 - $504,682       0.00%    -3.63%    -2.35%    -5.98%  <- NY bracket at taxable $161,550; cliff: tax -$808
-    $504,682 - ...            0.00%    -3.33%    -2.35%    -5.67%
+    $197,030 - $237,537     -21.91%    -4.15%    -2.35%   -28.40%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $237,537 - $307,630     -21.91%    -3.57%    -2.35%   -27.83%  <- Federal bracket at ordinary taxable income $100,800
+    $307,630 - $309,530     -11.95%    -3.57%    -2.35%   -17.87%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
+    $309,530 - $323,699     -26.90%    -3.57%    -2.35%   -32.81%  <- 0% -> 15% capital gain rate at taxable $98,900
+    $323,699 - $383,630     -11.95%    -3.57%    -2.35%   -17.87%  <- Federal bracket at ordinary taxable income $24,800
+    $383,630 - $408,430      -9.96%    -3.57%    -2.35%   -15.88%  <- Ordinary taxable income reaches zero
+    $408,430 - $504,682       0.00%    -3.57%    -2.35%    -5.92%  <- NY bracket at taxable $161,550; cliff: tax -$807
+    $504,682 - ...            0.00%    -3.27%    -2.35%    -5.61%
 
   Property tax:  (added to Schedule A line 5c / IT-196 line 6)
     Additional               Federal   NY State        NYC   Combined
-    $0 - $238,331             0.00%    -4.13%    -2.34%    -6.47%  <- NY bracket at taxable $323,200; cliff: tax -$2,747
-    $238,331 - $505,625       0.00%    -3.63%    -2.34%    -5.97%  <- NY bracket at taxable $161,550; cliff: tax -$808
-    $505,625 - ...            0.00%    -3.33%    -2.34%    -5.67%
+    $0 - $238,331             0.00%    -4.13%    -2.34%    -6.47%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $238,331 - $505,625       0.00%    -3.57%    -2.34%    -5.91%  <- NY bracket at taxable $161,550; cliff: tax -$807
+    $505,625 - ...            0.00%    -3.27%    -2.34%    -5.61%
 
   Roth conversion (401(k) in-plan):  (new fully taxable 1099-R, code G (1040 line 5b))
     Additional                    Federal   NY State        NYC   Combined
@@ -169,20 +169,20 @@ Tax: federal=$87,628, NY state=$31,985, NYC=$17,874
     $1,667,421 - $1,701,371       37.00%   130.35%     3.88%   171.22%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,701,371 - $4,512,071       37.00%     9.65%     3.88%    50.52%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
     $4,512,071 - $4,546,021       37.00%    75.30%     3.88%   116.18%  <- NY recapture phase-in ends (NYAGI $5,050,000)
-    $4,546,021 - $24,512,071      37.00%    10.30%     3.88%    51.18%  <- NY bracket at taxable $25,000,000; cliff: tax +$150,000
-    $24,512,071 - ...             37.00%    10.90%     3.88%    51.78%
+    $4,546,021 - $24,496,021      37.00%    10.30%     3.88%    51.18%  <- NY recapture phase-in begins (NYAGI $25,000,000); cliff: tax +$149,904
+    $24,496,021 - ...             37.00%    10.90%     3.88%    51.78%
 
   Mortgage interest:  (added to the first 1098 payment)
     Additional               Federal   NY State        NYC   Combined
     $0 - $3,743             -24.27%    -4.10%    -2.32%   -30.69%  <- Federal bracket at ordinary taxable income $403,550
-    $3,743 - $238,331       -18.20%    -4.13%    -2.34%   -24.67%  <- NY bracket at taxable $323,200; cliff: tax -$2,747
-    $238,331 - $256,151     -18.20%    -3.63%    -2.34%   -24.17%  <- Federal bracket at ordinary taxable income $211,400
-    $256,151 - $401,435     -16.68%    -3.63%    -2.34%   -22.65%  <- Federal bracket at ordinary taxable income $100,800
-    $401,435 - $403,931      -9.10%    -3.63%    -2.34%   -15.07%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
-    $403,931 - $422,543     -20.47%    -3.63%    -2.34%   -26.45%  <- 0% -> 15% capital gain rate at taxable $98,900
-    $422,543 - $501,269      -9.10%    -3.63%    -2.34%   -15.07%  <- Federal bracket at ordinary taxable income $24,800
-    $501,269 - $505,625      -7.58%    -3.63%    -2.34%   -13.56%  <- NY bracket at taxable $161,550; cliff: tax -$808
-    $505,625 - ...           -7.58%    -3.33%    -2.34%   -13.25%
+    $3,743 - $238,331       -18.20%    -4.13%    -2.34%   -24.67%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $238,331 - $256,151     -18.20%    -3.57%    -2.34%   -24.11%  <- Federal bracket at ordinary taxable income $211,400
+    $256,151 - $401,435     -16.68%    -3.57%    -2.34%   -22.59%  <- Federal bracket at ordinary taxable income $100,800
+    $401,435 - $403,931      -9.10%    -3.57%    -2.34%   -15.01%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
+    $403,931 - $422,543     -20.47%    -3.57%    -2.34%   -26.39%  <- 0% -> 15% capital gain rate at taxable $98,900
+    $422,543 - $501,269      -9.10%    -3.57%    -2.34%   -15.01%  <- Federal bracket at ordinary taxable income $24,800
+    $501,269 - $505,625      -7.58%    -3.57%    -2.34%   -13.50%  <- NY bracket at taxable $161,550; cliff: tax -$807
+    $505,625 - ...           -7.58%    -3.27%    -2.34%   -13.19%
 
   Foreign tax paid:  (added to the 1099 that reports foreign tax (Form 1116))
     Additional    Federal   NY State        NYC   Combined
