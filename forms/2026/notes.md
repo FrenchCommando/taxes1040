@@ -1,8 +1,8 @@
 # 2026 Key Numbers (PROVISIONAL year)
 
 Status as of 2026-11-15: the federal computation is done from the final IRS numbers. The forms, field
-mapping and NY are not final. There are no blank PDFs or `.keys` here yet, `2026` is not in
-`main.py` `all_years`, and `marginal_rates.py` does not model the 2026 rules.
+mapping and NY are not final. There are no blank PDFs or `.keys` here yet, and `2026` is not in
+`main.py` `all_years`.
 
 ## Federal (final)
 
