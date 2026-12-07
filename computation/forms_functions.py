@@ -509,3 +509,168 @@ def computation_2026_ny_recapture_mfj(amount, gross, exact=False):
 
 computation_2026_nyc = computation_2025_nyc
 computation_2026_nyc_mfj = computation_2025_nyc_mfj
+
+
+# Head of Household (federal, NY, NYC) and Married Filing Separately (federal)
+
+def computation_2024_hoh(amount):
+    if amount <= 16_550:
+        return amount * 0.10
+    if amount <= 63_100:
+        return 1_655 + (amount - 16_550) * 0.12
+    if amount <= 100_500:
+        return 7_241 + (amount - 63_100) * 0.22
+    if amount <= 191_950:
+        return 15_469 + (amount - 100_500) * 0.24
+    if amount <= 243_700:
+        return 37_417 + (amount - 191_950) * 0.32
+    if amount <= 609_350:
+        return 53_977 + (amount - 243_700) * 0.35
+    return 181_954.50 + (amount - 609_350) * 0.37
+
+
+def computation_2025_hoh(amount):
+    if amount <= 17_000:
+        return amount * 0.10
+    if amount <= 64_850:
+        return 1_700 + (amount - 17_000) * 0.12
+    if amount <= 103_350:
+        return 7_442 + (amount - 64_850) * 0.22
+    if amount <= 197_300:
+        return 15_912 + (amount - 103_350) * 0.24
+    if amount <= 250_500:
+        return 38_460 + (amount - 197_300) * 0.32
+    if amount <= 626_350:
+        return 55_484 + (amount - 250_500) * 0.35
+    return 187_031.50 + (amount - 626_350) * 0.37
+
+
+def computation_2026_hoh(amount):
+    # Rev. Proc. 2025-32 section 4.01, Table 2
+    if amount <= 17_700:
+        return amount * 0.10
+    if amount <= 67_450:
+        return 1_770 + (amount - 17_700) * 0.12
+    if amount <= 105_700:
+        return 7_740 + (amount - 67_450) * 0.22
+    if amount <= 201_750:
+        return 16_155 + (amount - 105_700) * 0.24
+    if amount <= 256_200:
+        return 39_207 + (amount - 201_750) * 0.32
+    if amount <= 640_600:
+        return 56_631 + (amount - 256_200) * 0.35
+    return 191_171 + (amount - 640_600) * 0.37
+
+
+def computation_2024_mfs(amount):
+    if amount <= 365_600:
+        return computation_2024(amount)
+    return 98_334.75 + (amount - 365_600) * 0.37
+
+
+def computation_2025_mfs(amount):
+    if amount <= 375_800:
+        return computation_2025(amount)
+    return 101_077.25 + (amount - 375_800) * 0.37
+
+
+def computation_2026_mfs(amount):
+    # Rev. Proc. 2025-32 section 4.01, Table 4
+    if amount <= 384_350:
+        return computation_2026(amount)
+    return 103_291.75 + (amount - 384_350) * 0.37
+
+
+def computation_2024_ny_hoh(amount):
+    # IT-201-I, NYS tax rate schedule, Head of household (unchanged 2024 -> 2025)
+    if amount <= 12_800:
+        return amount * 0.04
+    if amount <= 17_650:
+        return 512 + (amount - 12_800) * 0.045
+    if amount <= 20_900:
+        return 730 + (amount - 17_650) * 0.05_25
+    if amount <= 107_650:
+        return 901 + (amount - 20_900) * 0.05_50
+    if amount <= 269_300:
+        return 5_672 + (amount - 107_650) * 0.06
+    if amount <= 1_616_450:
+        return 15_371 + (amount - 269_300) * 0.06_85
+    if amount <= 5_000_000:
+        return 107_651 + (amount - 1_616_450) * 0.09_65
+    if amount <= 25_000_000:
+        return 434_164 + (amount - 5_000_000) * 0.10_30
+    return 2_494_164 + (amount - 25_000_000) * 0.10_90
+
+
+def computation_2024_ny_recapture_hoh(amount, gross, exact=False):
+    # IT-201-I tax computation worksheets 12-16 (Head of household, unchanged 2024 -> 2025)
+    if gross <= 107_650:
+        return 0
+    if gross > 25_000_000:
+        return 0.10_90 * amount - computation_2024_ny_hoh(amount=amount)
+    if amount <= 269_300:
+        tax = computation_2024_ny_hoh(amount=amount)
+        if gross >= 157_650:
+            return 0.06 * amount - tax
+        return (0.06 * amount - tax) * _phase_in_fraction((gross - 107_650) / 50_000, exact)
+    if amount <= 1_616_450:
+        return 787 + 2_289 * _phase_in_fraction(min(50_000, gross - 269_300) / 50_000, exact)
+    if amount <= 5_000_000:
+        return 3_076 + 45_260 * _phase_in_fraction(min(50_000, gross - 1_616_450) / 50_000, exact)
+    return 48_336 + 32_500 * _phase_in_fraction(min(50_000, gross - 5_000_000) / 50_000, exact)
+
+
+def computation_2026_ny_hoh(amount):
+    # IT-2105-I (2026) page 10, Head of household
+    if amount <= 12_800:
+        return amount * 0.039
+    if amount <= 17_650:
+        return 499 + (amount - 12_800) * 0.044
+    if amount <= 20_900:
+        return 712 + (amount - 17_650) * 0.05_15
+    if amount <= 107_650:
+        return 879 + (amount - 20_900) * 0.05_40
+    if amount <= 269_300:
+        return 5_564 + (amount - 107_650) * 0.059
+    if amount <= 1_616_450:
+        return 15_101 + (amount - 269_300) * 0.06_85
+    if amount <= 5_000_000:
+        return 107_381 + (amount - 1_616_450) * 0.09_65
+    if amount <= 25_000_000:
+        return 433_894 + (amount - 5_000_000) * 0.10_30
+    return 2_493_894 + (amount - 25_000_000) * 0.10_90
+
+
+def computation_2026_ny_recapture_hoh(amount, gross, exact=False):
+    # IT-2105-I (2026) pages 6-7, tax computation worksheets 12-16 (Head of household)
+    if gross <= 107_650:
+        return 0
+    if gross > 25_000_000:
+        return 0.10_90 * amount - computation_2026_ny_hoh(amount=amount)
+    if amount <= 269_300:
+        tax = computation_2026_ny_hoh(amount=amount)
+        if gross >= 157_650:
+            return 0.059 * amount - tax
+        return (0.059 * amount - tax) * _phase_in_fraction((gross - 107_650) / 50_000, exact)
+    if amount <= 1_616_450:
+        return 787 + 2_559 * _phase_in_fraction(min(50_000, gross - 269_300) / 50_000, exact)
+    if amount <= 5_000_000:
+        return 3_346 + 45_260 * _phase_in_fraction(min(50_000, gross - 1_616_450) / 50_000, exact)
+    return 48_606 + 32_500 * _phase_in_fraction(min(50_000, gross - 5_000_000) / 50_000, exact)
+
+
+def computation_2024_nyc_hoh(amount):
+    # IT-201-I / IT-2105-I, NYC tax rate schedule, Head of household (unchanged 2024-2026)
+    if amount <= 14_400:
+        return amount * 0.03_078
+    if amount <= 30_000:
+        return 443 + (amount - 14_400) * 0.03_762
+    if amount <= 60_000:
+        return 1_030 + (amount - 30_000) * 0.03_819
+    return 2_176 + (amount - 60_000) * 0.03_876
+
+
+computation_2025_ny_hoh = computation_2024_ny_hoh
+computation_2025_ny_recapture_hoh = computation_2024_ny_recapture_hoh
+computation_2025_nyc_hoh = computation_2024_nyc_hoh
+computation_2026_nyc_hoh = computation_2024_nyc_hoh

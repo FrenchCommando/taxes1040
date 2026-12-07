@@ -1,0 +1,80 @@
+{
+    "SALTDeduction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "MortgageInterestDeduction": [
+        0.0,
+        0,
+        0,
+        1000000,
+        1000000,
+        0,
+        0,
+        0.0,
+        750000,
+        750000,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "ChildTaxCreditAndCreditForOtherDependents": {
+        "qualifying_children": 2,
+        "other_dependents": 1,
+        "initial_credit": 4900,
+        "phaseout": 0,
+        "credit_after_phaseout": 4900,
+        "nonrefundable_credit": 4900,
+        "additional_child_tax_credit": 0
+    },
+    "NYLine40ItemizedDeductions": [
+        0.0,
+        10000,
+        0,
+        10000,
+        8000.0,
+        150000,
+        374800,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "NYLine41ItemizedDeductionsSubtractions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "NYLine46ItemizedDeductionsAdjustments": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ]
+}

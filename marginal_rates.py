@@ -166,8 +166,11 @@ def _metrics(forms_state, worksheets, summary, data, config):
     amt_gains = f1040.get('3_a', 0) + net_gain
     limitation = worksheets.get(w_itemized_limitation) if k_1040sa in forms_state else None
     gifts = data.get('Charitable', [])
-    gift_total = sum(gift.get('Amount', 0) for gift in gifts)
-    non_daf_gifts = sum(gift.get('Amount', 0) for gift in gifts if not gift.get('DonorAdvisedFund', False))
+    gift_total = sum(gift.get('Amount', 0) for gift in gifts) + data.get(
+        'charitable_carryover', (data.get('prior_year') or {}).get('charitable_carryover', 0))
+    non_daf_gifts = sum(
+        gift.get('Amount', 0) for gift in gifts
+        if gift.get('Type', 'cash') != 'non_cash' and not gift.get('DonorAdvisedFund', False))
     amt_foreign_tax_credit = summary.get(f"{k_6251} 8 AMT foreign tax credit (simplified limitation election)")
     floor_rate = config.get('charitable_agi_floor_rate')
     return dict(

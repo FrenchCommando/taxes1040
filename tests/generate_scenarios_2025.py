@@ -624,6 +624,106 @@ SCENARIOS = {
              "Medicare_tax": 1160, "State_tax": 4000, "Local_tax": 1500},
         ],
     },
+    "noncash_charitable_carryover": {
+        # Schedule A lines 11 (cash), 12 (non-cash), 13 (carryover) + NY IT-196 lines 16/17/18
+        "W2": [BASE_W2],
+        "Charitable": [
+            {"Entity": "Red Cross", "Amount": 4000},
+            {"Entity": "Goodwill Stock", "Amount": 8000, "Type": "non_cash"},
+        ],
+        "charitable_carryover": 3000,
+        "Other": [{"PropertyTax": 10000}],
+    },
+    "amt_iso_spread": {
+        # Incentive stock option exercise spread on Form 6251 line 2i triggers AMT
+        "W2": [BASE_W2],
+        "amt_adjustments": {"iso_spread": 150000},
+    },
+    "foreign_tax_qdcg_carryover": {
+        # Form 1116 QDCG adjustment (foreign qualified dividends >= $20k) + Schedule B carryover FIFO
+        "W2": [{**BASE_W2, "Wages": 220000, "Medicare_wages": 220000, "SocialSecurity_wages": 176100}],
+        "1099": [
+            {
+                "Interest": 1000,
+                "Qualified Dividends": 30000,
+                "Ordinary Dividends": 35000,
+                "Foreign Tax Paid": 1500,
+                "Foreign Country": "Various",
+                "Institution": "International Fund",
+            },
+        ],
+        "prior_year": {
+            "taxable_income": 200000,
+            "schedule_d_net_short_term": 0,
+            "schedule_d_net_long_term": 0,
+            "schedule_d_loss_deduction": 0,
+            "foreign_tax_carryovers": [
+                {"Year": 2022, "Amount": 600},
+                {"Year": 2024, "Amount": 800},
+            ],
+        },
+    },
+    "form_8606_backdoor_roth": {
+        # Form 8606 pro-rata rule (nondeductible IRA + prior basis + Dec 31 balance + Roth conversion)
+        # + NY IT-201 line 29 $20,000 pension exclusion (age 59 1/2+)
+        "birth_date": "1964-03-15",
+        "W2": [BASE_W2],
+        "ira_nondeductible_contributions": 7000,
+        "ira_prior_basis": 3000,
+        "ira_year_end_value": 40000,
+        "1099R": [
+            {
+                "Payer": "Brokerage IRA",
+                "GrossDistribution": 10000,
+                "TaxableAmount": 10000,
+                "DistributionCode": "7",
+                "IRA": True,
+                "RothConversion": True,
+            },
+            {
+                "Payer": "Company Pension",
+                "GrossDistribution": 15000,
+                "TaxableAmount": 15000,
+                "DistributionCode": "7",
+                "IRA": False,
+            },
+        ],
+    },
+    "hoh_dependents": {
+        # Head of Household with 2 qualifying children (CTC) and 1 other dependent (ODC) + NY $3k exemptions
+        "filing_status": "head_of_household",
+        "W2": [BASE_W2],
+        "dependents": [
+            {"first_name": "Alex", "last_name": "Doe", "ssn": "111-11-1111", "relationship": "Son", "birth_date": "2015-04-10"},
+            {"first_name": "Sam", "last_name": "Doe", "ssn": "222-22-2222", "relationship": "Daughter", "birth_date": "2018-09-20"},
+            {"first_name": "Pat", "last_name": "Doe", "ssn": "333-33-3333", "relationship": "Parent", "birth_date": "1955-01-05"},
+        ],
+    },
+    "mfs_restrictions": {
+        # Married Filing Separately: half SALT cap/phaseout, half AMT exemption & 28% threshold,
+        # $1,500 capital loss limit, $125k NIIT/Medicare, Schedule 1-A tips/overtime/senior disallowed
+        "filing_status": "married_filing_separately",
+        "birth_date": "1958-05-01",
+        "W2": [{**BASE_W2, "Wages": 180000, "Medicare_wages": 180000, "SocialSecurity_wages": 176100,
+                "State_tax": 12000, "Local_tax": 6000}],
+        "1099": [
+            {
+                "Interest": 5000,
+                "Institution": "Bank",
+                "Trades": [
+                    {
+                        "SalesDescription": "STOCK", "Shares": "100",
+                        "DateAcquired": "2025/01/10", "DateSold": "2025/06/10",
+                        "Proceeds": 5000, "Cost": 10000, "LongShort": "SHORT", "FormCode": "A",
+                    },
+                ],
+            },
+        ],
+        "Other": [{"PropertyTax": 12000}],
+        "qualified_tips": 5000,
+        "qualified_overtime": 4000,
+        "vehicle_loans": [{"VIN": "1FTFW1E50PFA00001", "Interest": 3000}],
+    },
 }
 
 

@@ -75,6 +75,26 @@
         341452.1,
         341041.38
     ],
+    "ScheduleBForm1116": {
+        "prior_carryovers": [
+            {
+                "Year": 2024,
+                "Amount": 190
+            }
+        ],
+        "carryover_used": 0,
+        "current_year_excess": 187,
+        "carryforward_buckets": [
+            {
+                "Year": 2024,
+                "Amount": 190
+            },
+            {
+                "Year": 2025,
+                "Amount": 187
+            }
+        ]
+    },
     "NYLine40ItemizedDeductions": [
         0.0,
         30218.0,

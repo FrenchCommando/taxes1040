@@ -32,7 +32,13 @@ def apply_field_maps(forms_state, field_maps):
             forms_state[form_key] = _remap_dict(form_data, field_map)
 
 
-FILING_STATUSES = ('single', 'married_filing_jointly')
+FILING_STATUSES = ('single', 'married_filing_jointly', 'married_filing_separately', 'head_of_household')
+FILING_STATUS_BOXES = {
+    'single': 'single',
+    'married_filing_jointly': 'married_filling_jointly',
+    'married_filing_separately': 'married_filling_separately',
+    'head_of_household': 'head_of_household',
+}
 
 
 def resolve_config(config, filing_status):
@@ -45,6 +51,63 @@ def resolve_config(config, filing_status):
 
 def get_filing_status(d):
     return d.get('filing_status', 'single')
+
+
+AMT_ADJUSTMENT_ALIASES = {
+    'tax_refund': '2b',
+    'investment_interest': '2c',
+    'depletion': '2d',
+    'net_operating_loss': '2e',
+    'amt_net_operating_loss': '2f',
+    'private_activity_bond_interest': '2g',
+    'qsbs': '2h',
+    'iso_spread': '2i',
+    'estates_and_trusts': '2j',
+    'disposition_of_property': '2k',
+    'depreciation': '2l',
+    'passive_activities': '2m',
+    'loss_limitations': '2n',
+    'circulation_costs': '2o',
+    'long_term_contracts': '2p',
+    'mining_costs': '2q',
+    'research_and_experimental': '2r',
+    'installment_sales': '2s',
+    'intangible_drilling_costs': '2t',
+    'other': '3',
+}
+AMT_ADJUSTMENT_LINES = {f'2{c}' for c in 'bcdefghijklmnopqrst'} | {'3'}
+
+
+def _parse_amt_adjustments(d):
+    """Normalize input d['amt_adjustments'] (line keys like '2i' or aliases like 'iso_spread') -> {line: amount}."""
+    raw = d.get('amt_adjustments', {})
+    result = {}
+    for key, value in raw.items():
+        if not value:
+            continue
+        line = AMT_ADJUSTMENT_ALIASES.get(key, key)
+        if line in AMT_ADJUSTMENT_LINES:
+            result[line] = result.get(line, 0) + value
+        else:
+            logger.warning("Unknown Form 6251 amt_adjustments key %r ignored", key)
+    return result
+
+
+def _load_foreign_tax_carryovers(d, year):
+    """Return unexpired (<=10 years) prior-year FTC carryover buckets [{Year, Amount}]."""
+    tax_year = int(year)
+    prior_year = d.get('prior_year') or {}
+    buckets = prior_year.get('foreign_tax_carryovers')
+    if buckets is not None:
+        return [
+            {'Year': int(b['Year']), 'Amount': b['Amount']}
+            for b in sorted(buckets, key=lambda item: int(item['Year']))
+            if b.get('Amount', 0) > 0 and 0 < tax_year - int(b['Year']) <= 10
+        ]
+    scalar = d.get('foreign_tax_credit_carryover', prior_year.get('foreign_tax_credit_carryforward', 0))
+    if scalar > 0:
+        return [{'Year': tax_year - 1, 'Amount': scalar}]
+    return []
 
 
 def extract_carryover(forms_state):
@@ -105,14 +168,25 @@ def fill_taxes(d, config):
     local_tax = sum(w['Local_tax'] for w in d['W2'])
 
     # Form 1099-R entries: GrossDistribution (box 1), TaxableAmount (box 2a), Federal_tax / State_tax / Local_tax
-    # (boxes 4, 14, 17), DistributionCode (box 7), IRA (box 7 IRA/SEP/SIMPLE checked), Payer, Owner.
-    # Box 2a is used as reported: Form 8606 (IRA basis, pro-rata rule) is not implemented
+    # (boxes 4, 14, 17), DistributionCode (box 7), IRA (box 7 IRA/SEP/SIMPLE checked), RothConversion (bool), Payer, Owner.
     retirement_distributions = d.get('1099R', [])
     retirement_federal_tax = sum(r.get('Federal_tax', 0) for r in retirement_distributions)
     state_tax += sum(r.get('State_tax', 0) for r in retirement_distributions)
     local_tax += sum(r.get('Local_tax', 0) for r in retirement_distributions)
-    if any(r.get('IRA', False) for r in retirement_distributions):
-        logger.warning("1099-R from an IRA: box 2a taxable amount used as is, Form 8606 is not computed")
+
+    # Form 8606 (Nondeductible IRAs: basis tracking and pro-rata rule for distributions / Roth conversions)
+    ira_nondeductible_contributions = d.get('ira_nondeductible_contributions', 0)
+    ira_prior_basis = d.get('ira_prior_basis', (prior_year or {}).get('ira_basis', 0))
+    ira_contributions_next_year = d.get('ira_contributions_next_year', 0)
+    ira_year_end_value = d.get('ira_year_end_value', 0)
+    has_form_8606 = (
+        ira_nondeductible_contributions > 0
+        or ira_prior_basis > 0
+        or ira_year_end_value > 0
+        or any(r.get('IRA', False) and r.get('RothConversion', False) for r in retirement_distributions)
+    )
+    if not has_form_8606 and any(r.get('IRA', False) for r in retirement_distributions):
+        logger.warning("1099-R from an IRA without Form 8606 inputs: box 2a taxable amount used as reported")
 
     # Form 1099-G entries: Unemployment (box 1), Federal_tax (box 4), State_tax (box 11), Payer, Owner
     government_payments = d.get('1099G', [])
@@ -150,6 +224,9 @@ def fill_taxes(d, config):
     capital_gains = None
     contract1256 = None
     foreign_tax = 0
+    ftc_carryover_buckets = _load_foreign_tax_carryovers(d, year)
+    foreign_tax_carryover = sum(b['Amount'] for b in ftc_carryover_buckets)
+    remaining_ftc_carryovers = list(ftc_carryover_buckets)
 
     if has_1099:
         sum_trades = dict(
@@ -229,12 +306,21 @@ def fill_taxes(d, config):
         def build(self):
             raise NotImplementedError()
 
+    raw_dependents = d.get('dependents')
+    dependents = raw_dependents if isinstance(raw_dependents, list) else []
+
+    def is_qualifying_child(dep):
+        if 'child_tax_credit' in dep:
+            return bool(dep['child_tax_credit'])
+        birth = dep.get('birth_date', '')
+        return bool(birth) and birth > f"{int(year) - 17}-12-31"
+
     class Form1040(Form):
         def __init__(self):
             Form.__init__(self, k_1040)
 
         def build(self):
-            filing_status_box = 'married_filling_jointly' if married_filing_jointly else 'single'
+            filing_status_box = FILING_STATUS_BOXES[filing_status]
             self.d.update({
                 filing_status_box: True,
                 'self_first_name_initial': first_name_initial(main_info['first_name'], main_info['initial']),
@@ -268,6 +354,28 @@ def fill_taxes(d, config):
             else:
                 self.push_to_dict('virtual_currency_y', False)
                 self.push_to_dict('virtual_currency_n', True)
+
+            if dependents:
+                if len(dependents) > 4:
+                    self.d['more_than_four_dependents'] = True
+                split_dep_name = config.get('form_1040_split_dependent_name', False)
+                for idx, dep in enumerate(dependents[:4], 1):
+                    is_ctc = is_qualifying_child(dep)
+                    if split_dep_name:
+                        self.d[f'first_{idx}'] = dep.get('first_name', '')
+                        self.d[f'last_{idx}'] = dep.get('last_name', '')
+                        self.d[f'ssn_{idx}'] = dep.get('ssn', '')
+                        self.d[f'relationship_{idx}'] = dep.get('relationship', '')
+                        self.d[f'child_tax_credit_{idx}'] = is_ctc
+                        self.d[f'credit_other_dependents_{idx}'] = not is_ctc
+                    else:
+                        full_name = f"{dep.get('first_name', '')} {dep.get('last_name', '')}".strip()
+                        self.d[f'dependent_{idx}_first_last'] = full_name
+                        self.d[f'dependent_{idx}_ssn'] = dep.get('ssn', '')
+                        self.d[f'dependent_{idx}_relationship'] = dep.get('relationship', '')
+                        self.d[f'dependent_{idx}_child_tax_credit'] = is_ctc
+                        self.d[f'dependent_{idx}_credit_for_other_dependent'] = not is_ctc
+                summary_info[f"{self.key} Dependents"] = len(dependents)
 
             self.push_to_dict('1_a', wages)
             self.push_sum('1_z', [
@@ -307,14 +415,20 @@ def fill_taxes(d, config):
             # here they always go through Schedule D, and without gains line 7 is simply blank
             self.d["7_n"] = False
 
-            # lines 4a/4b: IRA distributions; lines 5a/5b: pensions and annuities (401(k), 403(b), 457(b),
-            # including in-plan Roth rollovers)
+            # lines 4a/4b: IRA distributions (using Form 8606 pro-rata rule when applicable);
+            # lines 5a/5b: pensions and annuities (401(k), 403(b), 457(b), including in-plan Roth rollovers)
+            if has_form_8606:
+                Form8606().build()
             for line, ira in (('4', True), ('5', False)):
                 entries = [r for r in retirement_distributions if r.get('IRA', False) == ira]
                 self.push_to_dict(f'{line}_a', sum(r['GrossDistribution'] for r in entries))
-                self.push_to_dict(f'{line}_b', sum(r['TaxableAmount'] for r in entries))
+                if ira and has_form_8606:
+                    taxable_ira = forms_state[k_8606].get('15_c', 0) + forms_state[k_8606].get('18', 0)
+                    self.push_to_dict('4_b', taxable_ira)
+                else:
+                    self.push_to_dict(f'{line}_b', sum(r['TaxableAmount'] for r in entries))
                 # box 1 on line 4c/5c: rollover (code G direct rollover, H designated Roth account to Roth IRA)
-                if any(set(r['DistributionCode']) & set('GH') for r in entries):
+                if any(set(r.get('DistributionCode', '')) & set('GH') for r in entries):
                     self.d[f'{line}_c1'] = True
             if '4_b' in self.d:
                 summary_info[f"{self.key} 4b Taxable IRA distributions"] = self.d['4_b']
@@ -345,10 +459,13 @@ def fill_taxes(d, config):
 
             Form1040sa().build()
             itemized_deduction = forms_state[k_1040sa].get('17', 0)
-            # 2026+: non-itemizers also deduct cash gifts (not to donor-advised funds) up to the limit
+            # 2026+: non-itemizers also deduct cash gifts (not non-cash, not donor-advised funds) up to the limit
             charitable_nonitemizer = min(
                 charitable_nonitemizer_limit,
-                sum(c.get('Amount', 0) for c in d.get('Charitable', []) if not c.get('DonorAdvisedFund', False)),
+                sum(
+                    c.get('Amount', 0) for c in d.get('Charitable', [])
+                    if c.get('Type', 'cash') != 'non_cash' and not c.get('DonorAdvisedFund', False)
+                ),
             )
             if itemized_deduction > standard_deduction + charitable_nonitemizer:
                 self.push_to_dict('12', itemized_deduction)
@@ -380,7 +497,7 @@ def fill_taxes(d, config):
             summary_info[f"{self.key} 16 Tax"] = self.d['16']
 
             # Schedule 3 first: Form 6251 line 10 subtracts the foreign tax credit (Schedule 3 line 1)
-            if foreign_tax > 0 or excess_social_security > 0:
+            if foreign_tax > 0 or foreign_tax_carryover > 0 or excess_social_security > 0:
                 Form1040s3().build()  # fills 20 and 31
 
             Form1040s2().build()  # fills 17 and 23
@@ -389,7 +506,41 @@ def fill_taxes(d, config):
                 del forms_state[k_1040s2]
 
             self.push_sum('18', ['16', '17'])
-            self.push_to_dict('19', 0)  # child tax credit
+            # Line 19: Child Tax Credit & Credit for Other Dependents (Schedule 8812)
+            actc = 0
+            if dependents:
+                num_ctc = sum(1 for dep in dependents if is_qualifying_child(dep))
+                num_odc = len(dependents) - num_ctc
+                initial_credit = num_ctc * config.get('ctc_amount', 2_000) + num_odc * config.get('odc_amount', 500)
+                excess_magi = max(0, self.d.get('11', 0) - config.get('ctc_phaseout_start', 200_000))
+                phaseout_steps = -(-excess_magi // 1_000) if excess_magi > 0 else 0
+                phaseout = phaseout_steps * 50
+                credit_after_phaseout = max(0, initial_credit - phaseout)
+                tax_limit = max(0, self.d.get('18', 0) - self.d.get('20', 0))
+                ctc_nonrefundable = min(credit_after_phaseout, tax_limit)
+                self.push_to_dict('19', ctc_nonrefundable)
+                remaining_for_actc = max(0, credit_after_phaseout - ctc_nonrefundable)
+                if num_ctc > 0 and remaining_for_actc > 0:
+                    actc = min(
+                        remaining_for_actc,
+                        num_ctc * config.get('ctc_refundable_max', 1_700),
+                        rounded(0.15 * max(0, wages - 2_500)),
+                    )
+                worksheets[w_child_tax_credit_dependents] = {
+                    'qualifying_children': num_ctc,
+                    'other_dependents': num_odc,
+                    'initial_credit': initial_credit,
+                    'phaseout': phaseout,
+                    'credit_after_phaseout': credit_after_phaseout,
+                    'nonrefundable_credit': ctc_nonrefundable,
+                    'additional_child_tax_credit': actc,
+                }
+                if ctc_nonrefundable > 0:
+                    summary_info[f"{self.key} 19 Child tax credit / credit for other dependents"] = rounded(ctc_nonrefundable)
+                if actc > 0:
+                    summary_info[f"{self.key} 28 Additional child tax credit"] = rounded(actc)
+            else:
+                self.push_to_dict('19', 0)  # child tax credit
             self.push_sum('21', ['19', '20'])
             self.push_to_dict('22', max(0, self.d.get('18', 0) - self.d.get('21', 0)))
 
@@ -412,7 +563,7 @@ def fill_taxes(d, config):
             self.push_to_dict('27_a', 0)  # Earned Income Credit
             self.push_to_dict('27_b', 0)  # Nontaxable combat pay election
             self.push_to_dict('27_c', 0)  # Prior year Earned Income
-            self.push_to_dict('28', 0)  # Additional child tax Credit
+            self.push_to_dict('28', actc)  # Additional child tax Credit
             self.push_to_dict('29', 0)  # American opportunity credit Form 8863, line 8
             self.push_to_dict('30', 0)  # Recovery rebate credit
             # line 31: Schedule 3 line 15, filled by Form1040s3
@@ -461,31 +612,34 @@ def fill_taxes(d, config):
             self.push_to_dict('3', self.d.get('1', 0))
             magi = self.d.get('3', 0)
 
-            # Part II - No tax on tips
-            self.push_to_dict('4_c', d.get('qualified_tips', 0))
-            self.push_to_dict('5', d.get('qualified_tips_business', 0))
-            self.push_to_dict('6', self.d.get('4_c', 0) + self.d.get('5', 0))
-            if '6' in self.d:
-                self.push_to_dict('7', min(self.d['6'], config['tips_deduction_max']))
-                self.push_to_dict('8', magi)
-                self.push_to_dict('9', config['tips_overtime_phaseout_start'])
-                self.push_to_dict('10', max(0, magi - self.d['9']))
-                self.push_to_dict('11', self.d.get('10', 0) // 1_000)  # rounded down
-                self.push_to_dict('12', self.d.get('11', 0) * 100)
-                self.push_to_dict('13', max(0, self.d.get('7', 0) - self.d.get('12', 0)))
+            # Part II - No tax on tips (disallowed for MFS)
+            allow_mfs_restricted = filing_status != 'married_filing_separately'
+            if allow_mfs_restricted:
+                self.push_to_dict('4_c', d.get('qualified_tips', 0))
+                self.push_to_dict('5', d.get('qualified_tips_business', 0))
+                self.push_to_dict('6', self.d.get('4_c', 0) + self.d.get('5', 0))
+                if '6' in self.d:
+                    self.push_to_dict('7', min(self.d['6'], config['tips_deduction_max']))
+                    self.push_to_dict('8', magi)
+                    self.push_to_dict('9', config['tips_overtime_phaseout_start'])
+                    self.push_to_dict('10', max(0, magi - self.d['9']))
+                    self.push_to_dict('11', self.d.get('10', 0) // 1_000)  # rounded down
+                    self.push_to_dict('12', self.d.get('11', 0) * 100)
+                    self.push_to_dict('13', max(0, self.d.get('7', 0) - self.d.get('12', 0)))
 
-            # Part III - No tax on overtime
-            self.push_to_dict('14_a', d.get('qualified_overtime', 0))
-            self.push_to_dict('14_b', d.get('qualified_overtime_1099', 0))
-            self.push_to_dict('14_c', self.d.get('14_a', 0) + self.d.get('14_b', 0))
-            if '14_c' in self.d:
-                self.push_to_dict('15', min(self.d['14_c'], config['overtime_deduction_max']))
-                self.push_to_dict('16', magi)
-                self.push_to_dict('17', config['tips_overtime_phaseout_start'])
-                self.push_to_dict('18', max(0, magi - self.d['17']))
-                self.push_to_dict('19', self.d.get('18', 0) // 1_000)
-                self.push_to_dict('20', self.d.get('19', 0) * 100)
-                self.push_to_dict('21', max(0, self.d.get('15', 0) - self.d.get('20', 0)))
+            # Part III - No tax on overtime (disallowed for MFS)
+            if allow_mfs_restricted:
+                self.push_to_dict('14_a', d.get('qualified_overtime', 0))
+                self.push_to_dict('14_b', d.get('qualified_overtime_1099', 0))
+                self.push_to_dict('14_c', self.d.get('14_a', 0) + self.d.get('14_b', 0))
+                if '14_c' in self.d:
+                    self.push_to_dict('15', min(self.d['14_c'], config['overtime_deduction_max']))
+                    self.push_to_dict('16', magi)
+                    self.push_to_dict('17', config['tips_overtime_phaseout_start'])
+                    self.push_to_dict('18', max(0, magi - self.d['17']))
+                    self.push_to_dict('19', self.d.get('18', 0) // 1_000)
+                    self.push_to_dict('20', self.d.get('19', 0) * 100)
+                    self.push_to_dict('21', max(0, self.d.get('15', 0) - self.d.get('20', 0)))
 
             # Part IV - No tax on car loan interest
             vehicle_loans = d.get('vehicle_loans', [])
@@ -507,9 +661,9 @@ def fill_taxes(d, config):
                 self.push_to_dict('29', self.d.get('28', 0) * 200)
                 self.push_to_dict('30', max(0, self.d['24'] - self.d.get('29', 0)))
 
-            # Part V - Enhanced deduction for seniors (born before the cutoff, e.g. January 2, 1961 for 2025)
+            # Part V - Enhanced deduction for seniors (disallowed for MFS)
             cutoff = config['senior_birth_cutoff']
-            self_senior = d.get('birth_date', '9999-12-31') < cutoff
+            self_senior = allow_mfs_restricted and d.get('birth_date', '9999-12-31') < cutoff
             spouse_senior = married_filing_jointly and spouse.get('birth_date', '9999-12-31') < cutoff
             if self_senior or spouse_senior:
                 self.push_to_dict('31', magi)
@@ -646,54 +800,76 @@ def fill_taxes(d, config):
             Form.__init__(self, k_1116)
 
         def build(self):
+            nonlocal remaining_ftc_carryovers
             self.push_name_ssn()
 
             # Passive category income (box c)
             self.d['c'] = True
 
-            # Part I: Foreign source income from 1099s that report foreign tax
-            # Only include income from 1099 entries that paid foreign tax
+            # Part I: Foreign source income from 1099s that report foreign tax (or marked ForeignSource)
             foreign_source_dividends = 0
+            foreign_source_qualified_dividends = 0
             foreign_source_interest = 0
+            foreign_source_cap_gain_dist = 0
             foreign_country = None
-            for entry in d['1099']:
-                if entry.get('Foreign Tax Paid', 0) > 0:
+            for entry in d.get('1099', []):
+                if entry.get('Foreign Tax Paid', 0) > 0 or entry.get('ForeignSource', False):
                     foreign_source_dividends += entry.get('Ordinary Dividends', 0)
+                    foreign_source_qualified_dividends += entry.get('Qualified Dividends', 0)
                     foreign_source_interest += entry.get('Interest', 0)
+                    foreign_source_cap_gain_dist += entry.get('Capital Gain Distributions', 0)
                     foreign_country = entry.get('Foreign Country', foreign_country)
 
-            foreign_source_income = foreign_source_dividends + foreign_source_interest
+            foreign_source_income = foreign_source_dividends + foreign_source_interest + foreign_source_cap_gain_dist
+            foreign_qdcg = foreign_source_qualified_dividends + foreign_source_cap_gain_dist
+
+            # Qualified Dividends and Capital Gain Adjustment (IRC 904(b)(2)(B), Form 1116 instructions):
+            # Exception applies when QDCG worksheet line 5 <= 24% bracket ceiling AND foreign QDCG < $20,000
+            taxable_income = forms_state[k_1040]['15']
+            qdcg_ws = worksheets.get(w_qualified_dividends_and_capital_gains)
+            qdcg_line5 = qdcg_ws[5] if qdcg_ws else taxable_income
+            exception_threshold = config['fed_brackets'][3]
+            needs_qdcg_adjustment = (
+                qdcg_ws is not None
+                and (foreign_qdcg >= 20_000 or qdcg_line5 > exception_threshold)
+            )
+            if needs_qdcg_adjustment:
+                world_at_0 = qdcg_ws[9]
+                world_at_15 = qdcg_ws[17]
+                world_at_20 = qdcg_ws[20]
+                foreign_at_20 = min(foreign_qdcg, world_at_20)
+                foreign_at_15 = min(foreign_qdcg - foreign_at_20, world_at_15)
+                adjusted_foreign_qdcg = rounded(foreign_at_20 * 0.5405 + foreign_at_15 * 0.4054)
+                foreign_source_income = (foreign_source_income - foreign_qdcg) + adjusted_foreign_qdcg
+                taxable_income_line18 = max(
+                    0, rounded(taxable_income - world_at_0 - world_at_15 * 0.5946 - world_at_20 * 0.4595)
+                )
+                summary_info[f"{self.key} 1a Foreign source income (QDCG adjusted)"] = rounded(foreign_source_income)
+                summary_info[f"{self.key} 18 Worldwide taxable income (QDCG adjusted)"] = taxable_income_line18
+            else:
+                taxable_income_line18 = taxable_income
+
             if foreign_country:
                 self.d['i_a'] = foreign_country
             self.d['i_1a_source1'] = 'Dividends, Interest'
             self.push_to_dict('i_1a_a', foreign_source_income)
             self.push_to_dict('i_1a_total', foreign_source_income)
 
-            # Line 3a: certain itemized deductions (medical, sales tax, real estate, property tax)
-            # Apportioned by ratio of foreign source income to total gross income
-            agi = forms_state[k_1040]['11']
+            # Line 3a: standard deduction or certain itemized deductions, apportioned
             gross_income = forms_state[k_1040]['9']
             if gross_income > 0:
                 apportionment_ratio = rounded(foreign_source_income / gross_income, 4)
             else:
                 apportionment_ratio = 0
 
-            # Line 3a: standard deduction or certain itemized deductions, apportioned
             deduction = forms_state[k_1040]['12']
             line_3a = rounded(deduction * apportionment_ratio, 2) if gross_income > 5000 else deduction
             self.push_to_dict('2_a', line_3a)
 
-            # Line 3d: gross foreign source income in this category
-            self.push_to_dict('i_1a_a', foreign_source_income)
-
-            # Line 3e: gross income from all sources
-            # (same amount in every column of every Form 1116)
-
             # Line 7 (total): foreign source income minus deductions
             self.push_to_dict('7_total', foreign_source_income - line_3a)
 
-            # Part II: Foreign taxes paid
-            # Using "Paid" method (box j)
+            # Part II: Foreign taxes paid (box j)
             self.push_to_dict('j', True)
             if foreign_country:
                 self.d['a_l'] = foreign_country
@@ -701,25 +877,27 @@ def fill_taxes(d, config):
             self.push_to_dict('8', foreign_tax)
 
             # Part III: Figuring the credit
-            self.push_to_dict('9', foreign_tax)  # line 8 carried forward
-            # line 10: carryover (not implemented)
-            self.push_to_dict('11', foreign_tax)  # line 9 + line 10
+            self.push_to_dict('9', foreign_tax)
+            # Line 10: carryover from Schedule B (Form 1116)
+            if foreign_tax_carryover > 0:
+                self.d['10_check'] = True
+                self.push_to_dict('10_value', foreign_tax_carryover)
+            total_foreign_tax_available = foreign_tax + foreign_tax_carryover
+            self.push_to_dict('11', total_foreign_tax_available)
             # line 12: reductions (not applicable)
             self.push_to_dict('13', 0)  # adjustments for high-taxed income
-            self.push_to_dict('14', foreign_tax)  # line 11 - line 12 - line 13
+            self.push_to_dict('14', total_foreign_tax_available)
 
             # Line 15-17: foreign source taxable income
             self.push_to_dict('15', foreign_source_income - line_3a)
-            # line 16: adjustments (loss allocation, recapture - not applicable)
             self.push_to_dict('17', max(0, self.d.get('15', 0)))
 
-            # Line 18: taxable income from all sources
-            taxable_income = forms_state[k_1040]['15']
-            self.push_to_dict('18', taxable_income)
+            # Line 18: taxable income from all sources (QDCG-adjusted when applicable)
+            self.push_to_dict('18', taxable_income_line18)
 
             # Line 19: line 17 / line 18 (limitation fraction)
-            if taxable_income > 0:
-                limitation_fraction = rounded(self.d.get('17', 0) / taxable_income, 4)
+            if taxable_income_line18 > 0:
+                limitation_fraction = rounded(self.d.get('17', 0) / taxable_income_line18, 4)
                 limitation_fraction = min(limitation_fraction, 1.0)
             else:
                 limitation_fraction = 0
@@ -733,13 +911,35 @@ def fill_taxes(d, config):
             max_credit = rounded(limitation_fraction * us_tax)
             self.push_to_dict('21', max_credit)
 
-            # Line 22: section 960(c) increase (not applicable)
             # Line 23: line 21 + line 22
             self.push_to_dict('23', max_credit)
 
             # Line 24: smaller of line 14 or line 23
             credit = min(self.d.get('14', 0), self.d.get('23', 0))
             self.push_to_dict('24', credit)
+
+            # Schedule B (Form 1116) FIFO carryover tracking: current-year tax used first, then oldest carryovers
+            excess_limitation = max(0, max_credit - foreign_tax)
+            new_buckets = []
+            carryover_used = 0
+            for bucket in ftc_carryover_buckets:
+                used = min(bucket['Amount'], excess_limitation)
+                carryover_used += used
+                excess_limitation -= used
+                leftover = rounded(bucket['Amount'] - used)
+                if leftover > 0:
+                    new_buckets.append({'Year': bucket['Year'], 'Amount': leftover})
+            unused_current = max(0, rounded(foreign_tax - max_credit))
+            if unused_current > 0:
+                new_buckets.append({'Year': int(year), 'Amount': unused_current})
+            remaining_ftc_carryovers = new_buckets
+            if foreign_tax_carryover > 0 or unused_current > 0:
+                worksheets[w_schedule_b_1116] = {
+                    'prior_carryovers': ftc_carryover_buckets,
+                    'carryover_used': rounded(carryover_used),
+                    'current_year_excess': unused_current,
+                    'carryforward_buckets': new_buckets,
+                }
 
             # Part IV: summary (only one Form 1116)
             self.push_to_dict('25', credit)
@@ -752,8 +952,11 @@ def fill_taxes(d, config):
             summary_info[f"{self.key} 19 Limitation fraction"] = limitation_fraction
             summary_info[f"{self.key} 21 Maximum credit"] = max_credit
             summary_info[f"{self.key} 24 Foreign tax credit"] = credit
-            if credit < foreign_tax:
-                summary_info[f"{self.key} Excess foreign tax (carryforward)"] = foreign_tax - credit
+            if foreign_tax_carryover > 0:
+                summary_info[f"{self.key} 10 Foreign tax credit carryover"] = rounded(foreign_tax_carryover)
+            total_carryforward = sum(b['Amount'] for b in new_buckets)
+            if total_carryforward > 0:
+                summary_info[f"{self.key} Excess foreign tax (carryforward)"] = rounded(total_carryforward)
 
             return credit
 
@@ -764,7 +967,7 @@ def fill_taxes(d, config):
         def build(self):
             self.push_name_ssn()
             # Part I - Nonrefundable credits
-            if foreign_tax > 0:
+            if foreign_tax > 0 or foreign_tax_carryover > 0:
                 credit = Form1116().build()
                 self.push_to_dict('1', credit)
             self.push_to_dict('8', sum(self.d.get(k, 0) for k in ['1', '2', '3', '4', '5', '7']))  # 1040 line 20
@@ -819,8 +1022,13 @@ def fill_taxes(d, config):
 
             # charity (Schedule A lines 11-14)
             # 11: cash, 12: other than cash, 13: carryover
-            charitable_cash = sum(c.get('Amount', 0) for c in d.get('Charitable', []))
+            charitable_entries = d.get('Charitable', [])
+            charitable_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') != 'non_cash')
+            charitable_non_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') == 'non_cash')
+            charitable_carryover = d.get('charitable_carryover', (prior_year or {}).get('charitable_carryover', 0))
             self.push_to_dict('11', charitable_cash)
+            self.push_to_dict('12', charitable_non_cash)
+            self.push_to_dict('13', charitable_carryover)
             self.push_sum('14', ['11', '12', '13'])
             if charitable_agi_floor_rate and self.d['14'] > 0:
                 # 2026+: gifts count only above 0.5% of AGI (contribution base)
@@ -990,7 +1198,15 @@ def fill_taxes(d, config):
                 self.push_to_dict('2a_value', forms_state[k_1040sa]['7'])
             else:
                 self.push_to_dict('2a_value', forms_state[k_1040]['12'])
-            # Lines 2b-2t, 3: other AMT preference items (not yet implemented)
+            # Lines 2b-2t, 3: other AMT preference items (ISO spread on 2i, private activity bond interest on 2g, etc.)
+            amt_adjustments_total = 0
+            for line_key, amount in _parse_amt_adjustments(d).items():
+                self.push_to_dict(f'{line_key}_value', amount)
+                amt_adjustments_total += amount
+            if '2i_value' in self.d:
+                summary_info[f"{self.key} 2i Incentive stock options (ISO spread)"] = self.d['2i_value']
+            if amt_adjustments_total != 0:
+                summary_info[f"{self.key} Other AMT adjustments (lines 2b-3)"] = rounded(amt_adjustments_total)
             # IRC 68 itemized limitation (2026+) doesn't apply for AMT (IRC 56(b)(1)(F)): subtract it back.
             # PROVISIONAL key until the final 2026 Form 6251 line is known.
             itemized_limitation = itemized_limitation_reduction()
@@ -1130,6 +1346,69 @@ def fill_taxes(d, config):
             self.push_sum('7', ['5', '6'])
             self.push_to_dict('8', rounded(self.d.get('7', 0) * 0.4))
             self.push_to_dict('9', rounded(self.d.get('7', 0) * 0.6))
+
+    class Form8606(Form):
+        """Form 8606 Nondeductible IRAs: Part I (basis & pro-rata rule) and Part II (Roth conversions)."""
+        def __init__(self):
+            Form.__init__(self, k_8606)
+
+        def build(self):
+            self.push_name_ssn()
+
+            # Part I - Nondeductible Contributions to Traditional IRAs and Distributions
+            self.push_to_dict('1', ira_nondeductible_contributions)
+            self.push_to_dict('2', ira_prior_basis)
+            total_basis = self.d.get('1', 0) + self.d.get('2', 0)
+            self.push_to_dict('3', total_basis)
+
+            ira_entries = [r for r in retirement_distributions if r.get('IRA', False)]
+            line_7 = sum(r['GrossDistribution'] for r in ira_entries if not r.get('RothConversion', False))
+            line_8 = sum(r['GrossDistribution'] for r in ira_entries if r.get('RothConversion', False))
+
+            if line_7 == 0 and line_8 == 0:
+                # No distributions or conversions: basis carries forward to line 14
+                self.push_to_dict('14', total_basis)
+                if '14' in self.d:
+                    summary_info[f"{self.key} 14 Total IRA basis (carryforward)"] = self.d['14']
+                return
+
+            self.push_to_dict('4', ira_contributions_next_year)
+            line_5 = max(0, total_basis - self.d.get('4', 0))
+            self.push_to_dict('5', line_5)
+            self.push_to_dict('6', ira_year_end_value)
+            self.push_to_dict('7', line_7)
+            self.push_to_dict('8', line_8)
+            line_9 = self.d.get('6', 0) + self.d.get('7', 0) + self.d.get('8', 0)
+            self.push_to_dict('9', line_9)
+
+            pro_rata = min(1.0, rounded(line_5 / line_9, 5)) if line_9 > 0 else 0
+            self.push_to_dict('10', pro_rata, round_i=5)
+            line_11 = rounded(line_8 * pro_rata)
+            line_12 = rounded(line_7 * pro_rata)
+            line_13 = line_11 + line_12
+            line_14 = max(0, total_basis - line_13)
+            self.push_to_dict('11', line_11)
+            self.push_to_dict('12', line_12)
+            self.push_to_dict('13', line_13)
+            self.push_to_dict('14', line_14)
+
+            line_15a = max(0, line_7 - line_12)
+            self.push_to_dict('15_a', line_15a)
+            self.push_to_dict('15_c', line_15a)
+
+            # Part II - Conversions from Traditional, SEP, or SIMPLE IRAs to Roth IRAs
+            if line_8 > 0:
+                self.push_to_dict('16', line_8)
+                self.push_to_dict('17', line_11)
+                line_18 = max(0, line_8 - line_11)
+                self.push_to_dict('18', line_18)
+                summary_info[f"{self.key} 18 Taxable Roth IRA conversion"] = line_18
+
+            summary_info[f"{self.key} 10 Nontaxable pro-rata ratio"] = pro_rata
+            if line_14 > 0:
+                summary_info[f"{self.key} 14 Total IRA basis (carryforward)"] = line_14
+            if line_15a > 0:
+                summary_info[f"{self.key} 15c Taxable IRA distributions"] = line_15a
 
     class Form8889(Form):
         def __init__(self):
@@ -1577,6 +1856,11 @@ def fill_taxes(d, config):
             self.fill6251 = None
 
         def build(self):
+            # IRS 2024 instructions: any Form 6251 lines 2c-3 adjustment requires filling Form 6251
+            if any(k != '2b' and v != 0 for k, v in _parse_amt_adjustments(d).items()):
+                self.fill6251 = True
+                summary_info[f"{self.key} Should fill 6251"] = self.fill6251
+                return
             # Line 1-3: if itemizing, start from taxable income + SALT add-back;
             # otherwise start from AGI (standard deduction not allowed for AMT)
             itemized = k_1040sa in forms_state
@@ -1625,8 +1909,31 @@ def fill_taxes(d, config):
             self.push_to_dict('3', forms_state[k_1040].get('3_b', 0))
             self.push_to_dict('7', forms_state[k_1040].get('7_value', 0))
             self.push_to_dict('9', forms_state[k_1040].get('4_b', 0))  # taxable IRA distributions
-            # line 10: taxable pensions and annuities; the line 29 exclusion (age 59 1/2) is not implemented
-            self.push_to_dict('10', forms_state[k_1040].get('5_b', 0))
+            self.push_to_dict('10', forms_state[k_1040].get('5_b', 0))  # taxable pensions and annuities
+            # line 29: NY pension and annuity income exclusion (up to $20,000 per eligible person age 59 1/2+)
+            cutoff_59_half = f"{int(year) - 59}-06-30"
+            eligible_owners = set()
+            if d.get('birth_date', '9999-12-31') <= cutoff_59_half:
+                eligible_owners.add('self')
+            if married_filing_jointly and spouse.get('birth_date', '9999-12-31') <= cutoff_59_half:
+                eligible_owners.add('spouse')
+            if eligible_owners and retirement_distributions:
+                taxable_by_owner = {}
+                ira_gross_total = sum(r['GrossDistribution'] for r in retirement_distributions if r.get('IRA', False))
+                ira_taxable_total = forms_state[k_1040].get('4_b', 0)
+                for r in retirement_distributions:
+                    owner = r.get('Owner', 'self')
+                    if owner not in eligible_owners:
+                        continue
+                    if r.get('IRA', False) and has_form_8606 and ira_gross_total > 0:
+                        amt = ira_taxable_total * (r['GrossDistribution'] / ira_gross_total)
+                    else:
+                        amt = r.get('TaxableAmount', 0)
+                    taxable_by_owner[owner] = taxable_by_owner.get(owner, 0) + amt
+                pension_exclusion = sum(min(20_000, amt) for amt in taxable_by_owner.values())
+                self.push_to_dict('29', pension_exclusion)
+                if pension_exclusion > 0:
+                    summary_info[f"{self.key} 29 Pension and annuity income exclusion"] = rounded(pension_exclusion)
             self.push_to_dict('14', unemployment)
             # line 16: other income = federal Schedule 1 additional income (1040 line 8) not reported on line 14,
             # e.g. taxable HSA
@@ -1662,8 +1969,12 @@ def fill_taxes(d, config):
                 del forms_state[k_it196]
             if '34' in self.d:
                 summary_info[f"{self.key} 34 Standard/Itemized deduction"] = self.d['34']
-            self.push_to_dict('35', self.d.get('33', 0) - self.d.get('34', 0))
-            self.push_to_dict('37', self.d.get('35', 0) - self.d.get('36', 0))
+            self.push_to_dict('35', max(0, self.d.get('33', 0) - self.d.get('34', 0)))
+            ny_exemptions = 1_000 * len(dependents)
+            self.push_to_dict('36', ny_exemptions)
+            if ny_exemptions > 0:
+                summary_info[f"{self.key} 36 Dependent exemptions"] = ny_exemptions
+            self.push_to_dict('37', max(0, self.d.get('35', 0) - self.d.get('36', 0)))
             if '37' in self.d:
                 summary_info[f"{self.key} 37 Taxable income"] = self.d['37']
             self.push_sum('38', ['37'])
@@ -1793,8 +2104,13 @@ def fill_taxes(d, config):
 
             # gifts (IT-196 lines 16-19)
             # 16: cash, 17: other than cash, 18: carryover
-            charitable_cash = sum(c.get('Amount', 0) for c in d.get('Charitable', []))
+            charitable_entries = d.get('Charitable', [])
+            charitable_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') != 'non_cash')
+            charitable_non_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') == 'non_cash')
+            charitable_carryover = d.get('charitable_carryover', (prior_year or {}).get('charitable_carryover', 0))
             self.push_to_dict('16_value', charitable_cash)
+            self.push_to_dict('17', charitable_non_cash)
+            self.push_to_dict('18', charitable_carryover)
             self.push_sum('19', ['16_value', '17', '18'])
 
             # casualty - theft 20
@@ -1928,10 +2244,8 @@ def fill_taxes(d, config):
 
     # forms_state[k_1040]['married_filling_separately'] = True
 
-    # Foreign tax credit carryforward (Form 1116: tax paid minus credit allowed)
-    foreign_tax_paid = sum(i.get('Foreign Tax Paid', 0) for i in d.get('1099', []))
-    foreign_tax_credit = forms_state.get(k_1040s3, {}).get('1', 0)
-    foreign_tax_carryforward = max(0, round(foreign_tax_paid - foreign_tax_credit))
+    # Foreign tax credit carryforward (Form 1116 Schedule B remaining buckets)
+    foreign_tax_carryforward = max(0, round(sum(b['Amount'] for b in remaining_ftc_carryovers)))
 
     carryover = {
         'taxable_income': forms_state[k_1040].get('15', 0),
@@ -1940,6 +2254,10 @@ def fill_taxes(d, config):
         'schedule_d_loss_deduction': forms_state.get(k_1040sd, {}).get('21', 0),
         'foreign_tax_credit_carryforward': foreign_tax_carryforward,
     }
+    if remaining_ftc_carryovers:
+        carryover['foreign_tax_carryovers'] = remaining_ftc_carryovers
+    if k_8606 in forms_state and forms_state[k_8606].get('14', 0) > 0:
+        carryover['ira_basis'] = round(forms_state[k_8606]['14'])
 
     field_maps = config.get('field_maps')
     if field_maps:
