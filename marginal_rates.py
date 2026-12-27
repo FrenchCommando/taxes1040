@@ -173,6 +173,7 @@ def _metrics(forms_state, worksheets, summary, data, config):
         if gift.get('Type', 'cash') != 'non_cash' and not gift.get('DonorAdvisedFund', False))
     amt_foreign_tax_credit = summary.get(f"{k_6251} 8 AMT foreign tax credit (simplified limitation election)")
     floor_rate = config.get('charitable_agi_floor_rate')
+    ny_floor_rate = config.get('ny_charitable_agi_floor_rate')
     return dict(
         federal=f1040.get('24', 0),
         ny_state=it201.get('46', 0),
@@ -197,8 +198,9 @@ def _metrics(forms_state, worksheets, summary, data, config):
         # deductions (the limitation is 2/37 of the smaller)
         irc68_income_over=limitation[2] - limitation[3] if limitation else nan,
         irc68_over_itemized=limitation[4] - limitation[1] if limitation else nan,
-        # 2026+: Schedule A gifts minus the 0.5% AGI floor
+        # 2026+: Schedule A and NY IT-196 gifts minus the 0.5% AGI floor
         charitable_over_floor=gift_total - f1040.get('11', 0) * floor_rate if floor_rate else nan,
+        ny_charitable_over_floor=gift_total - it201.get('19', 0) * ny_floor_rate if ny_floor_rate else nan,
         ny_agi=it201.get('33', 0),
         ny_taxable=it201.get('37', 0),
         federal_agi_ny=it201.get('19', 0),
@@ -405,16 +407,21 @@ def _thresholds(config):
                    for bracket in config['nyc_brackets']]
     if config.get('itemized_limitation_rate'):
         top_bracket = config['fed_brackets'][-1]
+        lim_pct = f"{config['itemized_limitation_rate'] * 100:g}%"
         thresholds += [
             ('irc68_income_over', 0,
              f'IRC 68 itemized deduction limitation begins (income before deductions over ${top_bracket:,})', 'itemizing'),
             ('irc68_over_itemized', 0,
-             f'IRC 68 limitation reaches 2/37 of all itemized deductions (income over ${top_bracket:,} exceeds them)',
+             f'IRC 68 limitation reaches {lim_pct} of all itemized deductions (income over ${top_bracket:,} exceeds them)',
              'itemizing'),
         ]
     if config.get('charitable_agi_floor_rate'):
         thresholds.append(('charitable_over_floor', 0,
                            f"Charitable gifts reach the {config['charitable_agi_floor_rate'] * 100:g}% AGI floor", 'itemizing'))
+    if config.get('ny_charitable_agi_floor_rate'):
+        thresholds.append(('ny_charitable_over_floor', 0,
+                           f"NY charitable gifts reach the {config['ny_charitable_agi_floor_rate'] * 100:g}% AGI floor",
+                           'ny_itemizing'))
     if config.get('schedule_1a'):
         thresholds += [
             ('agi', config['tips_overtime_phaseout_start'], 'Schedule 1-A tips/overtime phaseout begins', 'schedule_1a'),

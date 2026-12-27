@@ -250,6 +250,7 @@ def fill_taxes(d, config):
     amt_phaseout_rate = config.get('amt_phaseout_rate', 0.25)
     charitable_nonitemizer_limit = config.get('charitable_nonitemizer_limit', 0)
     charitable_agi_floor_rate = config.get('charitable_agi_floor_rate', 0)
+    ny_charitable_agi_floor_rate = config.get('ny_charitable_agi_floor_rate', 0)
     itemized_limitation_rate = config.get('itemized_limitation_rate', 0)
 
     forms_state = {}  # mapping name of forms with content
@@ -1967,6 +1968,7 @@ def fill_taxes(d, config):
             else:
                 self.push_to_dict('34', standard_deduction_ny)
                 del forms_state[k_it196]
+                summary_info.pop(f"{k_it196} 18b NY charitable gifts below the AGI floor", None)
             if '34' in self.d:
                 summary_info[f"{self.key} 34 Standard/Itemized deduction"] = self.d['34']
             self.push_to_dict('35', max(0, self.d.get('33', 0) - self.d.get('34', 0)))
@@ -2102,8 +2104,7 @@ def fill_taxes(d, config):
                                       / worksheets[w_mortgage_interest_deduction][12])
             self.push_sum('15', ['10', '11', '12', '14'])
 
-            # gifts (IT-196 lines 16-19)
-            # 16: cash, 17: other than cash, 18: carryover
+            # gifts (IT-196 lines 16-19; 2026+: 16a cash, 16c non-cash, 16d carryover, 17 sum, 18a/18b 0.5% floor, 19 net)
             charitable_entries = d.get('Charitable', [])
             charitable_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') != 'non_cash')
             charitable_non_cash = sum(c.get('Amount', 0) for c in charitable_entries if c.get('Type', 'cash') == 'non_cash')
@@ -2112,6 +2113,15 @@ def fill_taxes(d, config):
             self.push_to_dict('17', charitable_non_cash)
             self.push_to_dict('18', charitable_carryover)
             self.push_sum('19', ['16_value', '17', '18'])
+            if ny_charitable_agi_floor_rate and self.d.get('19', 0) > 0:
+                ny_charitable_total = self.d['19']
+                self.push_to_dict('17_total', ny_charitable_total)
+                self.push_to_dict('18_a', forms_state[k_it201]['19'])
+                ny_charitable_floor_raw = forms_state[k_it201]['19'] * ny_charitable_agi_floor_rate
+                self.push_to_dict('18_b', ny_charitable_floor_raw)
+                ny_charitable_floor = min(ny_charitable_total, ny_charitable_floor_raw)
+                summary_info[f"{self.key} 18b NY charitable gifts below the AGI floor"] = round(ny_charitable_floor)
+                self.d['19'] = rounded(ny_charitable_total - ny_charitable_floor)
 
             # casualty - theft 20
 
@@ -2146,7 +2156,11 @@ def fill_taxes(d, config):
 
         def build(self):
             line1 = sum(forms_state[k_it196].get(entry, 0) for entry in ['4', '9', '15', '19', '20', '28', '39'])
-            line2 = sum(forms_state[k_it196].get(entry, 0) for entry in ['4', '14', '16_value', '20', '29', '30', '37'])
+            # 2026 IT-196-I removed qualified contributions (old line 16a) from Line 40 worksheet line 2
+            line2_keys = ['4', '14', '20', '29', '30', '37'] if ny_charitable_agi_floor_rate else [
+                '4', '14', '16_value', '20', '29', '30', '37'
+            ]
+            line2 = sum(forms_state[k_it196].get(entry, 0) for entry in line2_keys)
             self.d[1] = line1
             self.d[2] = line2
             if line1 <= line2:
