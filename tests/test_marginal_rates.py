@@ -67,9 +67,10 @@ class TestMarginalRates(unittest.TestCase):
         self.assertAlmostEqual(_segment_at(wages, 80_000)['rates']['federal'], 0.35 + 0.009, places=6)
 
     def test_2026_runs(self):
-        # provisional year: rates come from the same computation
+        # 2026: federal 24% bracket, NY 2026 rate cut (5.9% flat after $157,650 recapture, 0.059 on $142k taxable)
         wages = _results('2026', 'w2_only')['marginal_rates']['W2 Wages']['segments']
         self.assertAlmostEqual(wages[0]['rates']['federal'], 0.24, places=6)
+        self.assertAlmostEqual(wages[1]['rates']['ny_state'], 0.059, places=6)
 
     def test_2026_niit_cap(self):
         # single, $150,000 wages + $30,000 interest: NIIT starts at AGI $200,000 (+$20,000), then each $1 of
@@ -92,8 +93,8 @@ class TestMarginalRates(unittest.TestCase):
         wages = compute_marginal_rates(year='2026', base_data=data)['marginal_rates']['W2 Wages']['segments']
         # the NYC schedule's rounded base amount makes a $0.45 jump at $90,000: not a cliff in whole dollars
         self.assertEqual(_knot_at(wages, 6_051), 'NYC bracket at taxable $90,000')
-        # NY recapture worksheet 2 starts at taxable $161,550 (IT-201-I): $333 + $807 x 32.1% - $332.25 = $260
-        self.assertIn('cliff: tax +$260', _knot_at(wages, 77_601))
+        # NY recapture worksheet 2 starts at taxable $161,550 (IT-2105-I 2026): $333 + $807 x 32.1% - $332.60 = $259
+        self.assertIn('cliff: tax +$259', _knot_at(wages, 77_601))
 
     def test_2026_schedule_1a_staircase(self):
         # tips phaseout: $100 less deduction per $1,000 (or fraction) of MAGI over $150,000, a $32 step at 32%.

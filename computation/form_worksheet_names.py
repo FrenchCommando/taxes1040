@@ -14,6 +14,7 @@ k_8949 = 'Federal/f8949'
 k_8959 = 'Federal/f8959'
 k_8960 = 'Federal/f8960'
 k_1116 = 'Federal/f1116'
+k_8606 = 'Federal/f8606'
 
 k_it201 = 'ny/it201_fill_in'
 k_it196 = 'ny/it196_fill_in'
@@ -51,3 +52,6 @@ w_schedule_d_tax = 'ScheduleDTax'
 w_ny_line40_itemized_deductions = 'NYLine40ItemizedDeductions'
 w_ny_line41_itemized_deductions_subtractions = 'NYLine41ItemizedDeductionsSubtractions'
 w_ny_line46_itemized_deduction_adjustments = 'NYLine46ItemizedDeductionsAdjustments'
+
+# Form 1116 Schedule B carryover tracking
+w_schedule_b_1116 = 'ScheduleBForm1116'

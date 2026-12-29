@@ -75,6 +75,17 @@
         322127.15,
         321758.42
     ],
+    "ScheduleBForm1116": {
+        "prior_carryovers": [],
+        "carryover_used": 0,
+        "current_year_excess": 190,
+        "carryforward_buckets": [
+            {
+                "Year": 2024,
+                "Amount": 190
+            }
+        ]
+    },
     "ShouldFill6251": [
         0.0,
         983620.0,

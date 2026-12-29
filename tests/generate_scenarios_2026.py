@@ -55,6 +55,12 @@ SCENARIO_NAMES = [
     'schedule_1a_phaseout',
     'mfj_schedule_1a_seniors',
     'mfj_capital_loss',
+    'noncash_charitable_carryover',
+    'amt_iso_spread',
+    'foreign_tax_qdcg_carryover',
+    'form_8606_backdoor_roth',
+    'hoh_dependents',
+    'mfs_restrictions',
 ]
 
 SCENARIOS = {name: SCENARIOS_2025[name] for name in SCENARIO_NAMES}

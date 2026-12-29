@@ -3,5 +3,11 @@
     "schedule_d_net_short_term": -72110,
     "schedule_d_net_long_term": -12000,
     "schedule_d_loss_deduction": 3000,
-    "foreign_tax_credit_carryforward": 157
+    "foreign_tax_credit_carryforward": 190,
+    "foreign_tax_carryovers": [
+        {
+            "Year": 2024,
+            "Amount": 190
+        }
+    ]
 }

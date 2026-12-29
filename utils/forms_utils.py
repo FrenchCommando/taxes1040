@@ -32,11 +32,11 @@ def load_keys(file, out_dict=True):
     with open(file, 'r') as f:
         logger.info("Loading keys from %s", file)
         for l in f:
-            if l[0] == '#':  # ignore comments
+            if not l.strip() or l[0] == '#':  # ignore blank lines and comments
                 continue
-            s = re.split(r'[ \t\n]+', l)
+            s = re.split(r'\t+', l.rstrip('\r\n'))
             if out_dict:
-                d[s[1]] = s[0], s[2]  # some random stuff at the end
+                d[s[1]] = s[0], s[2]
             else:
                 d.append((s[0], s[1], s[2]))
     return d
