@@ -158,6 +158,11 @@ class TestStateEstimatedPayments(unittest.TestCase):
         self.assertEqual(states['ny/it196_fill_in']['5'], withheld + 5000)
         self.assertEqual(states['ny/it201_fill_in']['75'], 8000)  # both count as payments of this year's tax
 
+        for payment in data['EstimatedIncomeTax']['State']:
+            payment['Date'] = payment['Date'].replace('/', '-')  # do-my-taxes exports
+        dashed, _, _, _ = run_fill('2026', data)
+        self.assertEqual(dashed['Federal/f1040sa']['5_a'], withheld + 5000)
+
         del data['EstimatedIncomeTax']
         before, _, _, _ = run_fill('2026', data)
         # 5,000 more deductions, all under the SALT cap

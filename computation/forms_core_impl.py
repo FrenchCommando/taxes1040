@@ -201,7 +201,7 @@ def fill_taxes(d, config):
     state_local_income_tax_paid = state_tax + local_tax + sum(
         payment["Amount"]
         for payment in d.get("EstimatedIncomeTax", {}).get("State", []) + d.get("PriorYearStateTaxPaid", [])
-        if payment["Date"].startswith(f"{year}/")
+        if payment["Date"][:4] == str(year)  # YYYY/MM/DD, or YYYY-MM-DD (do-my-taxes exports)
     )
 
     def taxable_state_refund():
