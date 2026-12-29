@@ -16,6 +16,7 @@ is reflected automatically - there is no separate model of the tax rules here.
 Usage:
     python marginal_rates.py                  # default: 2025
     python marginal_rates.py --year 2024
+    python marginal_rates.py --year 2026 --data-dir ../taxes_private  # real data, kept out of the repo
 """
 import argparse
 import copy
@@ -613,11 +614,12 @@ def format_results(results):
 def main():
     parser = argparse.ArgumentParser(description='Compute marginal tax rates')
     parser.add_argument('--year', type=str, default='2025', help='Tax year (default: 2025)')
+    parser.add_argument('--data-dir', default='.', help='folder holding input_data/ and output/ (default: the repo)')
     args = parser.parse_args()
 
-    results = compute_marginal_rates(year=args.year, base_data=gather_inputs(args.year))
+    results = compute_marginal_rates(year=args.year, base_data=gather_inputs(args.year, data_dir=args.data_dir))
 
-    output_dir = os.path.join('output', args.year)
+    output_dir = os.path.join(args.data_dir, 'output', args.year)
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, 'marginal_rates.json')
     with open(output_path, 'w') as fout:

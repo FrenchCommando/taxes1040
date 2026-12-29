@@ -3,6 +3,8 @@
 *__pycache__/
 /main.spec
 /logs/
+# real tax data (--data-dir), never committed
+/private/
 # generated PDFs in output (not diffable - JSON outputs are tracked)
 output/**/*.pdf
 # intermediate key_mapping (raw .keys + integer debug PDFs)

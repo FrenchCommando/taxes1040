@@ -20,6 +20,7 @@ Run: python -m unittest tests.test_computation -v
 """
 import json
 import os
+import tempfile
 import unittest
 
 from utils.forms_constants import override_keyword
@@ -144,6 +145,34 @@ class TestRealData(unittest.TestCase):
                 with open(os.path.join("output", year, name + json_extension), 'r') as f:
                     expected = json.load(f)
                 self.assertEqual(actual, expected, f'{name}{year}: mismatch')
+
+
+class TestDataDir(unittest.TestCase):
+    """--data-dir keeps both the input and the output of a run out of the repo."""
+
+    def test_reads_and_writes_only_in_data_dir(self):
+        from pipeline import fill_taxes
+
+        repo_summary = os.path.join("output", "2026", "summary.json")
+        with open(repo_summary, 'rb') as f:
+            repo_before = f.read()
+
+        with tempfile.TemporaryDirectory() as data_dir:
+            with open(os.path.join("input_data", "2026", "input.json"), 'r') as f:
+                data = json.load(f)
+            data['1099G'][0]['Unemployment'] += 1000  # differs from the example, so the wrong input would show
+            os.makedirs(os.path.join(data_dir, "input_data", "2026"))
+            with open(os.path.join(data_dir, "input_data", "2026", "input.json"), 'w') as f:
+                json.dump(data, f)
+
+            fill_taxes.main(["2026"], data_dir=data_dir)
+            with open(os.path.join(data_dir, "output", "2026", "summary.json"), 'r') as f:
+                summary = json.load(f)
+
+        key = "Federal/f1040s1 7 Unemployment compensation"
+        self.assertEqual(summary[key], json.loads(repo_before)[key] + 1000)
+        with open(repo_summary, 'rb') as f:
+            self.assertEqual(f.read(), repo_before)
 
 
 if __name__ == '__main__':

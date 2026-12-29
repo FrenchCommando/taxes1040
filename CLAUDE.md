@@ -29,6 +29,12 @@ python main.py
 python marginal_rates.py                  # default: 2025
 python marginal_rates.py --year 2024      # different year
 
+# Real data: never in input_data/ or output/ (tracked, example data only).
+# --data-dir points to a folder with its own input_data/{year}/input.json; output/{year}/ is written there.
+# Use a folder outside the repo, or /private/ (gitignored).
+python -m pipeline.fill_taxes 2026 --data-dir ../taxes_private
+python marginal_rates.py --year 2026 --data-dir ../taxes_private
+
 # Run tests
 python -m unittest tests.test_computation -v
 python -m unittest tests.test_marginal_rates -v
