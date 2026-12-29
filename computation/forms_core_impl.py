@@ -1274,17 +1274,14 @@ def fill_taxes(d, config):
                         sd_gain = max(0, forms_state[k_1040].get('7_value', 0))
                     cap_gains = qdiv + sd_gain
                     ordinary = max(0, amt_taxable - cap_gains)
-                    # 0% rate portion
-                    zero_ceil = config['qualified_div_0pct']
-                    l18 = min(amt_taxable, zero_ceil)
-                    at_0 = l18 - min(ordinary, l18)
-                    # 15% rate portion
-                    l21 = min(amt_taxable, cap_gains)
-                    l25 = min(amt_taxable, config['qualified_div_20pct'])
-                    l27 = max(0, l25 - (ordinary + at_0))
-                    at_15 = min(l21 - at_0, l27)
-                    # 20% rate portion
-                    at_20 = l21 - at_0 - at_15
+                    # lines 20 and 27: ordinary income as figured for the regular tax, not for the AMT
+                    regular_ordinary = worksheets[w_qualified_dividends_and_capital_gains][5]
+                    l21 = max(0, config['qualified_div_0pct'] - regular_ordinary)
+                    l22 = min(amt_taxable, cap_gains)
+                    at_0 = min(l21, l22)  # line 23
+                    l29 = max(0, config['qualified_div_20pct'] - (l21 + regular_ordinary))
+                    at_15 = min(l22 - at_0, l29)  # line 30
+                    at_20 = l22 - at_0 - at_15
                     preferential = at_15 * 0.15 + at_20 * 0.20 + amt_26_28(ordinary)
                     self.push_to_dict('7_value', min(preferential, amt_26_28(amt_taxable)))
                 else:

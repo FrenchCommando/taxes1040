@@ -176,6 +176,22 @@ class TestLongTermGainWithoutDividends(unittest.TestCase):
         self.assertEqual(states['Federal/f1040']['16'] - without_gain['Federal/f1040']['16'], 20000 * 0.15)
 
 
+class TestAmtCapitalGainBands(unittest.TestCase):
+    """Form 6251 Part III lines 20 and 27 use the ordinary income figured for the regular tax."""
+
+    def test_line_7_follows_the_form(self):
+        data = load_scenario_input(os.path.join(SCENARIOS_DIR, '2026', 'long_term_gain_no_dividends'))
+        data['W2'][0]['Wages'] = 100_000
+        data['1099'][0]['Trades'][0].update(Proceeds=1_000_000, Cost=0)
+        states, _, _, _ = run_fill('2026', data)
+        # exemption fully phased out: 100,000 of ordinary income at 26%
+        regular_ordinary = 100_000 - 16_100  # after the standard deduction
+        at_15 = 545_500 - regular_ordinary
+        at_20 = 1_000_000 - at_15
+        self.assertEqual(states['Federal/f6251']['7'],
+                         round(100_000 * 0.26 + at_15 * 0.15 + at_20 * 0.20))
+
+
 class TestDataDir(unittest.TestCase):
     """--data-dir keeps both the input and the output of a run out of the repo."""
 

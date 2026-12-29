@@ -457,23 +457,23 @@
                 },
                 {
                     "from": 485007,
-                    "to": 647284,
+                    "to": 620961,
                     "rates": {
-                        "federal": 0.237853,
+                        "federal": 0.23785,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.345113
+                        "combined": 0.34511
                     },
                     "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply"
                 },
                 {
-                    "from": 647284,
+                    "from": 620961,
                     "to": 808797,
                     "rates": {
-                        "federal": 0.40275,
+                        "federal": 0.377785,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.51001
+                        "combined": 0.485045
                     },
                     "next_knot": "AMT exemption fully phased out (AMTI $1,280,400)"
                 },
@@ -481,10 +481,10 @@
                     "from": 808797,
                     "to": 1656407,
                     "rates": {
-                        "federal": 0.238009,
+                        "federal": 0.238008,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.345269
+                        "combined": 0.345268
                     },
                     "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
                 },
@@ -626,23 +626,23 @@
                 },
                 {
                     "from": 485007,
-                    "to": 647284,
+                    "to": 620961,
                     "rates": {
-                        "federal": 0.237853,
+                        "federal": 0.23785,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.345113
+                        "combined": 0.34511
                     },
                     "next_knot": "AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply"
                 },
                 {
-                    "from": 647284,
+                    "from": 620961,
                     "to": 808797,
                     "rates": {
-                        "federal": 0.40275,
+                        "federal": 0.377785,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.51001
+                        "combined": 0.485045
                     },
                     "next_knot": "AMT exemption fully phased out (AMTI $1,280,400)"
                 },
@@ -650,10 +650,10 @@
                     "from": 808797,
                     "to": 1656407,
                     "rates": {
-                        "federal": 0.238009,
+                        "federal": 0.238008,
                         "ny_state": 0.0685,
                         "nyc": 0.03876,
-                        "combined": 0.345269
+                        "combined": 0.345268
                     },
                     "next_knot": "NY bracket at taxable $2,155,350; cliff: tax +$19,373"
                 },

@@ -49,8 +49,8 @@ Tax: federal=$92,587, NY state=$32,988, NYC=$18,442
     $152,266 - $251,421           23.77%     6.91%     3.91%    34.60%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
     $251,421 - $307,097           25.77%     6.91%     3.91%    36.59%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $485,007           23.78%     6.91%     3.91%    34.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
-    $485,007 - $647,284           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
-    $647,284 - $808,797           40.27%     6.85%     3.88%    51.00%  <- AMT exemption fully phased out (AMTI $1,280,400)
+    $485,007 - $620,961           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
+    $620,961 - $808,797           37.78%     6.85%     3.88%    48.50%  <- AMT exemption fully phased out (AMTI $1,280,400)
     $808,797 - $1,656,407         23.80%     6.85%     3.88%    34.53%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       23.80%   130.35%     3.88%   158.03%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       23.80%     9.65%     3.88%    37.33%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -67,8 +67,8 @@ Tax: federal=$92,587, NY state=$32,988, NYC=$18,442
     $152,266 - $251,421           23.77%     6.91%     3.91%    34.60%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
     $251,421 - $307,097           25.77%     6.91%     3.91%    36.59%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $485,007           23.78%     6.91%     3.91%    34.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
-    $485,007 - $647,284           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
-    $647,284 - $808,797           40.27%     6.85%     3.88%    51.00%  <- AMT exemption fully phased out (AMTI $1,280,400)
+    $485,007 - $620,961           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
+    $620,961 - $808,797           37.78%     6.85%     3.88%    48.50%  <- AMT exemption fully phased out (AMTI $1,280,400)
     $808,797 - $1,656,407         23.80%     6.85%     3.88%    34.53%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       23.80%   130.35%     3.88%   158.03%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       23.80%     9.65%     3.88%    37.33%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
