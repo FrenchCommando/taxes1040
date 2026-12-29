@@ -26,6 +26,9 @@ Scenarios:
     mfj_unemployment_roth_conversion - MFJ, NY unemployment (1099-G) + in-plan Roth conversion
     itemized_state_estimated_payments - NY estimated payments deducted in the year they are paid
     long_term_gain_no_dividends - capital gain rates apply without qualified dividends
+    espp_sale                   - ESPP discount on line 1h and in the basis (code B), Form 8960 line 9b
+    state_refund_and_prior_year_tax - taxable state refund (Schedule 1 line 1), last year's NY tax paid this year
+    mfj_senior_blind            - additional standard deduction for age 65+ and blindness
 
 Run: python tests/generate_scenarios_2026.py
 """
@@ -130,6 +133,44 @@ SCENARIOS['long_term_gain_no_dividends'] = {
             ],
         },
     ],
+}
+SCENARIOS['espp_sale'] = {
+    # covered ESPP shares: $1,500 of the gain is pay (line 1h), added to the basis on Form 8949 with code B
+    # (Schedule D line 8b); itemizing with NIIT, so state tax is allocated to investment income (Form 8960 line 9b)
+    **SCENARIOS_2025['itemized_wins'],
+    "W2": [{**BASE_W2, "Wages": 250000, "State_tax": 15000, "Local_tax": 8000}],
+    "1099": [
+        {
+            "Institution": "Broker",
+            "Trades": [
+                {
+                    "SalesDescription": "ESPP STOCK", "Shares": "200",
+                    "DateAcquired": "2018/06/30", "DateSold": "2026/12/30",
+                    "Proceeds": 18000, "Cost": 8500, "LongShort": "LONG", "FormCode": "D",
+                    "OrdinaryIncome": 1500,
+                },
+            ],
+        },
+    ],
+}
+SCENARIOS['state_refund_and_prior_year_tax'] = {
+    # 1099-G box 2 refund of $2,000, $500 of it above last year's SALT cap: $1,500 taxable, not taxed by NY or the AMT;
+    # last year's NY estimated tax paid in January is deducted this year
+    **SCENARIOS_2025['itemized_wins'],
+    "1099G": [{"Payer": "NYS Department of Taxation and Finance", "StateRefund": 2000}],
+    "PriorYearStateTaxPaid": [{"Date": "2026/01/15", "Amount": 1000}],
+    "prior_year": {
+        "taxable_income": 150000, "schedule_d_net_short_term": 0, "schedule_d_net_long_term": 0,
+        "schedule_d_loss_deduction": 0, "adjusted_gross_income": 210000, "total_tax": 28000,
+        "itemized_deductions": 64000, "standard_deduction": 15750, "salt_paid": 40500, "salt_deduction": 40000,
+    },
+}
+SCENARIOS['mfj_senior_blind'] = {
+    # both 65+ and the spouse blind: 3 boxes of additional standard deduction
+    **MFJ,
+    "birth_date": "1958-03-01",
+    "spouse": {**MFJ["spouse"], "birth_date": "1959-07-01", "blind": True},
+    "W2": [BASE_W2],
 }
 SCENARIOS['mfj_charitable_nonitemizer'] = {
     # $3,000 of cash gifts, capped at $2,000 for MFJ

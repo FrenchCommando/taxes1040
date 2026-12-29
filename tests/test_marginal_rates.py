@@ -8,7 +8,7 @@ import unittest
 
 from computation.forms_core_impl import get_filing_status, resolve_config
 from marginal_rates import YEAR_CONFIGS, TaxCurve, _add_wages, _segments, _thresholds, compute_marginal_rates
-from tests.test_computation import load_scenario_input
+from tests.test_computation import load_scenario_input, run_fill
 
 SCENARIOS_DIR = os.path.join(os.path.dirname(__file__), 'scenarios')
 
@@ -59,12 +59,27 @@ class TestMarginalRates(unittest.TestCase):
         results = _results('2025', 'mfj_high_income')
         self.assertEqual(results['filing_status'], 'married_filing_jointly')
         wages = results['marginal_rates']['W2 Wages']['segments']
-        self.assertAlmostEqual(wages[0]['rates']['federal'], 0.32 + 0.009 + 0.30 * 0.32, places=6)
+        schedule_a = run_fill('2025', load_scenario_input(
+            os.path.join(SCENARIOS_DIR, '2025', 'mfj_high_income')))[0]['Federal/f1040sa']
+        income_tax_share = schedule_a['5_a'] / schedule_a['5_d']
+
+        def niit_deduction(amount):
+            # Form 8960 line 9b: income tax deducted after the SALT cap, times the $23,000 of NII over AGI
+            agi = 523_000 + amount
+            return max(10_000, 40_000 - 0.30 * (agi - 500_000)) * income_tax_share * 23_000 / agi
+
+        def assert_federal_rate(segment, rate):
+            # the segment's rate also includes the 3.8% NIIT on the line 9b deduction lost along it
+            start, end = segment['from'], segment['to']
+            lost = (niit_deduction(start) - niit_deduction(end)) / (end - start)
+            self.assertAlmostEqual(segment['rates']['federal'], rate + 0.038 * lost, places=5)
+
+        assert_federal_rate(wages[0], 0.32 + 0.009 + 0.30 * 0.32)
         # 35% MFJ bracket at ordinary taxable $501,050, still in the SALT phaseout
-        self.assertAlmostEqual(_segment_at(wages, 50_000)['rates']['federal'], 0.35 + 0.009 + 0.30 * 0.35, places=6)
+        assert_federal_rate(_segment_at(wages, 50_000), 0.35 + 0.009 + 0.30 * 0.35)
         # SALT reaches the $10,000 floor at AGI $600,000 (+$77,000): no more phaseout
         self.assertIn(77_000, [segment['from'] for segment in wages])
-        self.assertAlmostEqual(_segment_at(wages, 80_000)['rates']['federal'], 0.35 + 0.009, places=6)
+        assert_federal_rate(_segment_at(wages, 80_000), 0.35 + 0.009)
 
     def test_2026_runs(self):
         # 2026: federal 24% bracket, NY 2026 rate cut (5.9% flat after $157,650 recapture, 0.059 on $142k taxable)

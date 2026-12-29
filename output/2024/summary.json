@@ -29,11 +29,11 @@
     "Federal/f8959 Additional Medicare Tax withholding on Medicare wages": 5167.0,
     "Federal/f8959 24 Total Additional Medicare Tax withholding": 5167.0,
     "Federal/f8960 8 Net investment income": 2632.0,
-    "Federal/f8960 17 Net Investment Income Tax": 100,
-    "Federal/f1040s2 21 Total Other Taxes": 1300.0,
-    "Federal/f1040 24 Total Tax": 322447.0,
+    "Federal/f8960 17 Net Investment Income Tax": 99,
+    "Federal/f1040s2 21 Total Other Taxes": 1299.0,
+    "Federal/f1040 24 Total Tax": 322446.0,
     "Federal/f1040 33 Total Payments": 86834.0,
-    "Federal/f1040 37 amount you owe": 235613.0,
+    "Federal/f1040 37 amount you owe": 235612.0,
     "ny/it201_fill_in 28 US government bond interest": 1050.75,
     "ny/it201_fill_in 33 New York adjusted gross income": 1001581.0,
     "NYLine40ItemizedDeductions 10 Total itemized deductions": 13893.04,
@@ -47,5 +47,7 @@
     "ny/it201_fill_in 58 Total New York City and Yonkers taxes / surcharges and MCTMT": 38386.0,
     "ny/it201_fill_in 61 Total New York State, New York City, Yonkers, and sales or use taxes, MCTMT, and voluntary contributions": 106446.0,
     "ny/it201_fill_in 76 Total Payments": 19555.0,
-    "ny/it201_fill_in 80 owe": 86891.0
+    "ny/it201_fill_in 80 owe": 86891.0,
+    "RequiredAnnualPayment 9 Required annual payment (Form 2210)": 290201,
+    "RequiredAnnualPayment Short of the required payment, penalty possible": 203367
 }

@@ -42,5 +42,7 @@
     "ny/it201_fill_in 58 Total New York City and Yonkers taxes / surcharges and MCTMT": 42201.0,
     "ny/it201_fill_in 61 Total New York State, New York City, Yonkers, and sales or use taxes, MCTMT, and voluntary contributions": 130955.0,
     "ny/it201_fill_in 76 Total Payments": 19000,
-    "ny/it201_fill_in 80 owe": 111955.0
+    "ny/it201_fill_in 80 owe": 111955.0,
+    "RequiredAnnualPayment 9 Required annual payment (Form 2210)": 206572,
+    "RequiredAnnualPayment Short of the required payment, penalty possible": 166572
 }

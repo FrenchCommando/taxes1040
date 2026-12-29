@@ -3,5 +3,11 @@
     "schedule_d_net_short_term": 0,
     "schedule_d_net_long_term": 0,
     "schedule_d_loss_deduction": 0,
-    "foreign_tax_credit_carryforward": 0
+    "foreign_tax_credit_carryforward": 0,
+    "adjusted_gross_income": 523000,
+    "total_tax": 100197.0,
+    "itemized_deductions": 68180.0,
+    "standard_deduction": 31500,
+    "salt_paid": 61500,
+    "salt_deduction": 33100.0
 }

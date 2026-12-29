@@ -192,6 +192,93 @@ class TestAmtCapitalGainBands(unittest.TestCase):
                          round(100_000 * 0.26 + at_15 * 0.15 + at_20 * 0.20))
 
 
+class TestScenarioAmounts(unittest.TestCase):
+    """Hand-computed amounts for rules whose scenario files only record what the code produced."""
+
+    def _run(self, name, **changes):
+        data = load_scenario_input(os.path.join(SCENARIOS_DIR, '2026', name)) | changes
+        return data, run_fill('2026', data)
+
+    def test_espp_sale(self):
+        data, (states, _, _, _) = self._run('espp_sale')
+        f1040, sd = states['Federal/f1040'], states['Federal/f1040sd']
+        self.assertEqual(f1040['1_h_amount'], 1500)
+        self.assertNotIn('8a_gain', sd)
+        self.assertEqual((sd['8b_adjustments'], sd['8b_gain']), (-1500, 8000))
+        self.assertEqual(states['f8949' if 'f8949' in states else 'Federal/f8949']['II_1_1_code'], 'B')
+        self.assertEqual(f1040['9'], 250_000 + 18_000 - 8_500)  # the discount is taxed once
+        # Form 8960 line 9b: $23,000 of income tax out of $31,000 of SALT, all under the cap, times NII / AGI
+        self.assertEqual(states['Federal/f8960']['9_b'], round(23_000 * 8_000 / 259_500))
+
+        data['1099'][0]['Trades'][0]['OrdinaryIncomeOnW2'] = True  # then it is already in the W-2 wages
+        states, _, _, _ = run_fill('2026', data)
+        self.assertNotIn('1_h_amount', states['Federal/f1040'])
+        self.assertEqual(states['Federal/f1040sd']['8b_gain'], 8000)
+
+    def test_wash_sale_on_covered_shares_goes_to_line_1b(self):
+        data, _ = self._run('long_term_gain_no_dividends')
+        data['1099'][0]['Trades'][0].update(LongShort='SHORT', FormCode='A', Cost=52000, WashSaleCode='W',
+                                            WashSaleValue=500)
+        sd = run_fill('2026', data)[0]['Federal/f1040sd']
+        self.assertNotIn('1a_gain', sd)
+        self.assertEqual((sd['1b_adjustments'], sd['1b_gain']), (500, -1500))
+
+    def test_state_refund(self):
+        data, (states, _, _, _) = self._run('state_refund_and_prior_year_tax')
+        self.assertEqual(states['Federal/f1040s1']['1'], 1500)  # $2,000 minus $500 above the cap
+        it201 = states['ny/it201_fill_in']
+        self.assertEqual((it201['4'], it201['25']), (1500, 1500))
+        self.assertEqual(it201['33'], states['Federal/f1040']['11_a'] - 1500)  # not taxed by NY
+        self.assertEqual(states['Federal/f1040sa']['5_a'], 23_000 + 1_000)
+        self.assertNotIn('75', it201)  # last year's tax isn't a payment of this year's
+
+        for prior, taxable in [
+            (dict(itemized_deductions=0), None),  # standard deduction last year
+            (dict(itemized_deductions=16_000), 250),  # itemizing gave only $250 more
+            (dict(salt_paid=45_000), None),  # the refund was all above the cap
+        ]:
+            changed = data | dict(prior_year=data['prior_year'] | prior)
+            schedule_1 = run_fill('2026', changed)[0].get('Federal/f1040s1', {})
+            self.assertEqual(schedule_1.get('1'), taxable, prior)
+
+        del data['prior_year']
+        with self.assertRaises(ValueError):
+            run_fill('2026', data)
+
+    def test_state_refund_is_not_amt_income(self):
+        data, _ = self._run('state_refund_and_prior_year_tax', amt_adjustments={'iso_spread': 1_000_000})
+        states, _, _, _ = run_fill('2026', data)
+        without, _, _, _ = run_fill('2026', data | {'1099G': []})
+        self.assertEqual(states['Federal/f6251']['2_b'], -1500)
+        self.assertEqual(states['Federal/f6251']['4'], without['Federal/f6251']['4'])
+
+    def test_additional_standard_deduction(self):
+        _, (states, _, _, _) = self._run('mfj_senior_blind')
+        f1040 = states['Federal/f1040']
+        self.assertEqual(f1040['12_e'], 32_200 + 3 * 1_650)
+        self.assertEqual([k for k in f1040 if k.startswith('12_d')],
+                         ['12_d_you_born', '12_d_spouse_born', '12_d_spouse_blind'])
+
+    def test_ny_medical_expenses(self):
+        _, (states, _, _, _) = self._run('itemized_wins', medical_expenses=50_000)
+        it196 = states['ny/it196_fill_in']
+        self.assertEqual(it196['4'], 50_000 - it196['3'])
+
+    def test_required_annual_payment(self):
+        data, _ = self._run('w2_only')
+        data['W2'][0]['Federal_tax'] = 10_000
+        tax = run_fill('2026', data)[0]['Federal/f1040']['24_a']
+        label = 'RequiredAnnualPayment 9 Required annual payment (Form 2210)'
+        self.assertEqual(run_fill('2026', data)[2][label], round(0.90 * tax))
+        prior = dict(taxable_income=1, schedule_d_net_short_term=0, schedule_d_net_long_term=0,
+                     schedule_d_loss_deduction=0, total_tax=15_000)
+        for agi, required in [(150_000, 15_000), (150_001, 16_500)]:
+            summary = run_fill('2026', data | dict(prior_year=prior | dict(adjusted_gross_income=agi)))[2]
+            self.assertEqual(summary[label], required)
+        data['W2'][0]['Federal_tax'] = tax  # fully withheld
+        self.assertNotIn(label, run_fill('2026', data)[2])
+
+
 class TestDataDir(unittest.TestCase):
     """--data-dir keeps both the input and the output of a run out of the repo."""
 

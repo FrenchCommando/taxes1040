@@ -1,7 +1,13 @@
 {
-    "taxable_income": 140750,
+    "taxable_income": 138750,
     "schedule_d_net_short_term": 0,
     "schedule_d_net_long_term": 0,
     "schedule_d_loss_deduction": 0,
-    "foreign_tax_credit_carryforward": 0
+    "foreign_tax_credit_carryforward": 0,
+    "adjusted_gross_income": 180500,
+    "total_tax": 26147.0,
+    "itemized_deductions": 0,
+    "standard_deduction": 17750,
+    "salt_paid": 0,
+    "salt_deduction": 0
 }

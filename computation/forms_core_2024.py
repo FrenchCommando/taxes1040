@@ -23,6 +23,8 @@ CONFIG_2024 = dict(
     computation_ny_recapture=computation_2024_ny_recapture,
     computation_nyc=computation_2024_nyc,
     standard_deduction=14_600,
+    additional_standard_deduction=1_950,  # per box: age 65+, blind ($1,550 if married)
+    senior_birth_cutoff='1960-01-02',  # born before this date (age 65 by year end)
     amt_exemption=85_700,
     amt_28pct_threshold=232_600,
     amt_28pct_excess=4_652,
@@ -70,6 +72,7 @@ CONFIG_2024 = dict(
             computation_ny_recapture=computation_2024_ny_recapture_mfj,
             computation_nyc=computation_2024_nyc_mfj,
             standard_deduction=29_200,
+            additional_standard_deduction=1_550,
             amt_exemption=133_300,
             should_fill_6251_exemption=133_300,
             should_fill_6251_phaseout=1_218_700,
@@ -109,6 +112,7 @@ CONFIG_2024 = dict(
         ),
         married_filing_separately=dict(
             computation=computation_2024_mfs,
+            additional_standard_deduction=1_550,
             amt_exemption=66_650,
             amt_28pct_threshold=116_300,
             amt_28pct_excess=2_326,
@@ -130,6 +134,9 @@ CONFIG_2024 = dict(
             # the line 4c/5c rollover boxes are new in 2025 (2024: "Rollover" written next to line 4b/5b)
             '4_c1': None,
             '5_c1': None,
+            '1_h_type': None,
+            'self_born_before': 'self_born_before_19560102',
+            'spouse_born_before': 'spouse_born_before_19560102',
         },
     },
 )

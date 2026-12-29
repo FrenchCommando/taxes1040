@@ -10,7 +10,7 @@
         "ny_agi": 1136993.45,
         "ny_taxable": 1128993.45,
         "ny_itemizing": false,
-        "federal": 374890.01537396095,
+        "federal": 374848.82548118796,
         "ny_state": 108948.292925,
         "nyc": 43634.786122
     },
@@ -22,10 +22,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.378983,
+                        "federal": 0.378992,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.514243
+                        "combined": 0.514252
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -33,10 +33,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.378996,
+                        "federal": 0.378998,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.170756
+                        "combined": 1.170758
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -44,10 +44,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.378999,
+                        "federal": 0.379,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.520759
+                        "combined": 0.52076
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -81,10 +81,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.407983,
+                        "federal": 0.407924,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.543243
+                        "combined": 0.543184
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -92,10 +92,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.407996,
+                        "federal": 0.407983,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.199756
+                        "combined": 1.199743
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -103,10 +103,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.407999,
+                        "federal": 0.407997,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.549759
+                        "combined": 0.549757
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -114,10 +114,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.55576
+                        "combined": 3.555759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -125,10 +125,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.55576
+                        "combined": 0.555759
                     }
                 }
             ]
@@ -140,10 +140,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.237986,
+                        "federal": 0.237927,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.373246
+                        "combined": 0.373187
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -151,10 +151,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.237995,
+                        "federal": 0.237982,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.029755
+                        "combined": 1.029742
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -162,10 +162,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.237999,
+                        "federal": 0.237996,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.379759
+                        "combined": 0.379756
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -173,10 +173,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.238,
+                        "federal": 0.237999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.38576
+                        "combined": 3.385759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -184,10 +184,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.238,
+                        "federal": 0.237999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.38576
+                        "combined": 0.385759
                     }
                 }
             ]
@@ -199,10 +199,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.237986,
+                        "federal": 0.237927,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.373246
+                        "combined": 0.373187
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -210,10 +210,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.237995,
+                        "federal": 0.237982,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.029755
+                        "combined": 1.029742
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -221,10 +221,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.237999,
+                        "federal": 0.237996,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.379759
+                        "combined": 0.379756
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -232,10 +232,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.238,
+                        "federal": 0.237999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.38576
+                        "combined": 3.385759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -243,10 +243,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.238,
+                        "federal": 0.237999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.38576
+                        "combined": 0.385759
                     }
                 }
             ]
@@ -258,10 +258,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.407983,
+                        "federal": 0.407924,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.543243
+                        "combined": 0.543184
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -269,10 +269,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.407996,
+                        "federal": 0.407983,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.199756
+                        "combined": 1.199743
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -280,10 +280,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.407999,
+                        "federal": 0.407997,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.549759
+                        "combined": 0.549757
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -291,10 +291,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.55576
+                        "combined": 3.555759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -302,10 +302,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.55576
+                        "combined": 0.555759
                     }
                 }
             ]
@@ -317,10 +317,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.407983,
+                        "federal": 0.407924,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.543243
+                        "combined": 0.543184
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -328,10 +328,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.407996,
+                        "federal": 0.407983,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.199756
+                        "combined": 1.199743
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -339,10 +339,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.407999,
+                        "federal": 0.407997,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.549759
+                        "combined": 0.549757
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -350,10 +350,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.55576
+                        "combined": 3.555759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -361,10 +361,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.408,
+                        "federal": 0.407999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.55576
+                        "combined": 0.555759
                     }
                 }
             ]
@@ -376,10 +376,10 @@
                     "from": 0,
                     "to": 3871007,
                     "rates": {
-                        "federal": 0.305984,
+                        "federal": 0.305925,
                         "ny_state": 0.0965,
                         "nyc": 0.03876,
-                        "combined": 0.441244
+                        "combined": 0.441185
                     },
                     "next_knot": "NY bracket at taxable $5,000,000; cliff: tax +$5,200"
                 },
@@ -387,10 +387,10 @@
                     "from": 3871007,
                     "to": 3913007,
                     "rates": {
-                        "federal": 0.305996,
+                        "federal": 0.305982,
                         "ny_state": 0.753,
                         "nyc": 0.03876,
-                        "combined": 1.097756
+                        "combined": 1.097742
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $5,050,000)"
                 },
@@ -398,10 +398,10 @@
                     "from": 3913007,
                     "to": 23871007,
                     "rates": {
-                        "federal": 0.305999,
+                        "federal": 0.305996,
                         "ny_state": 0.103,
                         "nyc": 0.03876,
-                        "combined": 0.447759
+                        "combined": 0.447756
                     },
                     "next_knot": "NY bracket at taxable $25,000,000; cliff: tax +$24,001"
                 },
@@ -409,10 +409,10 @@
                     "from": 23871007,
                     "to": 23913007,
                     "rates": {
-                        "federal": 0.306,
+                        "federal": 0.305999,
                         "ny_state": 3.109,
                         "nyc": 0.03876,
-                        "combined": 3.45376
+                        "combined": 3.453759
                     },
                     "next_knot": "NY recapture phase-in ends (NYAGI $25,050,000)"
                 },
@@ -420,10 +420,10 @@
                     "from": 23913007,
                     "to": null,
                     "rates": {
-                        "federal": 0.306,
+                        "federal": 0.305999,
                         "ny_state": 0.109,
                         "nyc": 0.03876,
-                        "combined": 0.45376
+                        "combined": 0.453759
                     }
                 }
             ]
@@ -435,10 +435,10 @@
                     "from": 0,
                     "to": null,
                     "rates": {
-                        "federal": -0.369935,
+                        "federal": -0.369972,
                         "ny_state": -0.0965,
                         "nyc": -0.03876,
-                        "combined": -0.505195
+                        "combined": -0.505232
                     }
                 }
             ]
@@ -608,10 +608,10 @@
                     "from": 0,
                     "to": null,
                     "rates": {
-                        "federal": 0.0,
+                        "federal": 3.5e-05,
                         "ny_state": 0.0,
                         "nyc": 0.0,
-                        "combined": 0.0
+                        "combined": 3.5e-05
                     }
                 }
             ]

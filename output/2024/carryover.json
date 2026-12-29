@@ -4,6 +4,12 @@
     "schedule_d_net_long_term": -12000,
     "schedule_d_loss_deduction": 3000,
     "foreign_tax_credit_carryforward": 190,
+    "adjusted_gross_income": 1002632.0,
+    "total_tax": 322446.0,
+    "itemized_deductions": 19012.0,
+    "standard_deduction": 14600,
+    "salt_paid": 22056.0,
+    "salt_deduction": 10000,
     "foreign_tax_carryovers": [
         {
             "Year": 2024,

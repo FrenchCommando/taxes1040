@@ -67,5 +67,11 @@
         0.0,
         0.0,
         0.0
-    ]
+    ],
+    "RequiredAnnualPayment": {
+        "4_current_tax": 55094,
+        "6_withholding": 30000,
+        "9_required_annual_payment": 49585,
+        "estimated_payments": 0
+    }
 }

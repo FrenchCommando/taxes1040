@@ -38,6 +38,7 @@ CONFIG_2026 = dict(
     computation_ny_recapture=computation_2026_ny_recapture,
     computation_nyc=computation_2026_nyc,
     standard_deduction=16_100,
+    additional_standard_deduction=2_050,  # per box: age 65+, blind ($1,650 if married)
     amt_exemption=90_100,
     # Form 6251 line 7: 26% up to $244,500, 28% above (Rev. Proc. 2025-32 4.10)
     amt_28pct_threshold=244_500,
@@ -91,6 +92,7 @@ CONFIG_2026 = dict(
             computation_ny_recapture=computation_2026_ny_recapture_mfj,
             computation_nyc=computation_2026_nyc_mfj,
             standard_deduction=32_200,
+            additional_standard_deduction=1_650,
             amt_exemption=140_200,
             should_fill_6251_exemption=140_200,
             should_fill_6251_phaseout=1_000_000,
@@ -136,6 +138,7 @@ CONFIG_2026 = dict(
         ),
         married_filing_separately=dict(
             computation=computation_2026_mfs,
+            additional_standard_deduction=1_650,
             amt_exemption=70_100,
             amt_28pct_threshold=122_250,
             amt_28pct_excess=2_445,
@@ -170,6 +173,11 @@ CONFIG_2026 = dict(
         k_1040: {
             '11': ('11_a', '11_b'),
             '12': '12_e',
+            '1_h': '1_h_amount',
+            'self_born_before': '12_d_you_born',
+            'self_blind': '12_d_you_blind',
+            'spouse_born_before': '12_d_spouse_born',
+            'spouse_blind': '12_d_spouse_blind',
             'charitable_nonitemizer': '12_f',
             '13': '13_b',        # QBI moved to 13b in 2026
             '13_b': '13_a',      # Schedule 1-A (line 44) moved to 13a in 2026

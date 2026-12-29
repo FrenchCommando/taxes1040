@@ -26,7 +26,8 @@ w_standard_deduction_for_dependents = 'StandardDeductionDependent'  # 8
 w_qualified_business_income_deduction = 'QualifiedBusinessIncomeDeduction'
 w_foreign_earned_income_tax = 'ForeignEarnedIncomeTax'  # 11a
 w_qualified_dividends_and_capital_gains = 'QualifiedDividendsAndCapitalGains'
-w_child_tax_credit_dependents = 'ChildTaxCreditAndCreditForOtherDependents'  # 12a
+w_required_annual_payment = 'RequiredAnnualPayment'  # Form 2210 Part I
+w_child_tax_credit_dependents ='ChildTaxCreditAndCreditForOtherDependents'  # 12a
 w_eic_a = 'EarnedIncomeCreditA'  # 17a
 w_eic_b = 'EarnedIncomeCreditB'  # 17a
 

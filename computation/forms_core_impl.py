@@ -196,10 +196,45 @@ def fill_taxes(d, config):
 
     # State and local income taxes paid during the year (Schedule A line 5a, IT-196 line 5): withholding plus the
     # estimated payments made by December 31 (the January one is deducted the year it is paid)
+    # PriorYearStateTaxPaid: last year's NY tax paid this year (January estimated payment, balance due with the return),
+    # deductible this year but not a payment of this year's NY tax (IT-201 line 75)
     state_local_income_tax_paid = state_tax + local_tax + sum(
-        payment["Amount"] for payment in d.get("EstimatedIncomeTax", {}).get("State", [])
+        payment["Amount"]
+        for payment in d.get("EstimatedIncomeTax", {}).get("State", []) + d.get("PriorYearStateTaxPaid", [])
         if payment["Date"].startswith(f"{year}/")
     )
+
+    def taxable_state_refund():
+        """State and Local Income Tax Refund Worksheet (Schedule 1 line 1): the refund (1099-G box 2) is taxable up to
+        the benefit last year's deduction gave. The income tax rather than sales tax deduction is assumed."""
+        refund = sum(g.get('StateRefund', 0) for g in government_payments)
+        if refund == 0:
+            return 0
+        benefit_keys = ('itemized_deductions', 'standard_deduction', 'salt_paid', 'salt_deduction')
+        missing = [key for key in benefit_keys if key not in (prior_year or {})]
+        if missing:
+            raise ValueError(f"1099-G StateRefund needs {', '.join(missing)} in prior_year")
+        if prior_year['itemized_deductions'] == 0:
+            return 0  # standard deduction last year: no benefit from the state tax
+        above_cap = max(0, prior_year['salt_paid'] - prior_year['salt_deduction'])
+        return max(0, min(refund - above_cap, prior_year['itemized_deductions'] - prior_year['standard_deduction']))
+
+    state_refund_taxable = taxable_state_refund()
+
+    # Pay included in stock sales (ESPP discount): trade key OrdinaryIncome, on Form 1040 line 1h unless a W-2 already
+    # reports it (OrdinaryIncomeOnW2). It raises the basis on Form 8949 (code B) either way.
+    trade_ordinary_income = sum(
+        t.get('OrdinaryIncome', 0) for i in d.get('1099', []) for t in i.get('Trades', [])
+        if not t.get('OrdinaryIncomeOnW2', False)
+    )
+
+    def trade_adjustment(trade):
+        """Form 8949 columns (f) and (g): wash sale (W) and ordinary income missing from the reported basis (B)."""
+        wash_sale = trade.get('WashSaleValue', 0)
+        ordinary_income = trade.get('OrdinaryIncome', 0)
+        if ordinary_income == 0:
+            return trade.get('WashSaleCode', ''), wash_sale
+        return ('BW' if wash_sale else 'B'), wash_sale - ordinary_income
 
     def excess_social_security_withheld():
         """Schedule 3 line 11, figured separately for each spouse (W2 'Owner').
@@ -224,7 +259,7 @@ def fill_taxes(d, config):
     # input flag, which could disagree with the forms actually built
     schedule_d_filed = has_1099
     dividends_qualified = None
-    additional_income = unemployment > 0  # Schedule 1 Part I
+    additional_income = unemployment > 0 or state_refund_taxable > 0  # Schedule 1 Part I
     # input keys: health_savings_account (bool), health_savings_account_contributions,
     # health_savings_account_employer_contributions, health_savings_account_distributions
     health_savings_account = d.get('health_savings_account', False)
@@ -239,18 +274,30 @@ def fill_taxes(d, config):
         sum_trades = dict(
             SHORT=dict(
                 A=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
+                A_adjusted=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),  # on Form 8949 -> line 1b, not 1a
                 B=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
                 C=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
             ),
             LONG=dict(
                 D=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
+                D_adjusted=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),  # on Form 8949 -> line 8b, not 8a
                 E=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
                 F=dict(Proceeds=0, Cost=0, Adjustment=0, Gain=0),
             ),
         )  # from 8949 to fill 1040sd
         foreign_tax = sum(i.get('Foreign Tax Paid', 0) for i in d['1099'])
 
-    standard_deduction = config['standard_deduction']
+    # additional standard deduction for each person age 65+ and each blind person (birth_date, blind)
+    standard_deduction_boxes = {
+        f'{who}_{box}': True
+        for who, person in [('self', d)] + ([('spouse', spouse)] if married_filing_jointly else [])
+        for box, checked in [
+            ('born_before', person.get('birth_date', '9999-12-31') < config['senior_birth_cutoff']),
+            ('blind', person.get('blind', False)),
+        ] if checked
+    }
+    standard_deduction = config['standard_deduction'] \
+        + len(standard_deduction_boxes) * config['additional_standard_deduction']
     qualified_business_deduction = 0
     health_savings_account_max_contribution = config.get('hsa_max_contribution', 0)
     # 2026+ (OBBBA) settings; the defaults reproduce the 2024-2025 rules
@@ -355,6 +402,7 @@ def fill_taxes(d, config):
                     'spouse_occupation': spouse.get('occupation', ''),
                 })
             summary_info[f"{self.key} Filing status"] = filing_status
+            self.d.update(standard_deduction_boxes)
 
             if d.get('virtual_currency', False):
                 self.push_to_dict('virtual_currency_y', True)
@@ -386,6 +434,10 @@ def fill_taxes(d, config):
                 summary_info[f"{self.key} Dependents"] = len(dependents)
 
             self.push_to_dict('1_a', wages)
+            if trade_ordinary_income:
+                self.d['1_h_type'] = 'ESPP'
+                self.push_to_dict('1_h', trade_ordinary_income)
+                summary_info[f"{self.key} 1h Ordinary income from stock sales (ESPP)"] = self.d['1_h']
             self.push_sum('1_z', [
                 '1_a', '1_b', '1_c', '1_d', '1_e', '1_f', '1_g', '1_h',
                 # '1_i' not i
@@ -534,7 +586,7 @@ def fill_taxes(d, config):
                     actc = min(
                         remaining_for_actc,
                         num_ctc * config.get('ctc_refundable_max', 1_700),
-                        rounded(0.15 * max(0, wages - 2_500)),
+                        rounded(0.15 * max(0, self.d.get('1_z', 0) - 2_500)),
                     )
                 worksheets[w_child_tax_credit_dependents] = {
                     'qualifying_children': num_ctc,
@@ -600,7 +652,7 @@ def fill_taxes(d, config):
             else:
                 self.push_to_dict('37', -overpaid)
                 self.push_to_dict('38', 0)
-                summary_info[f"{self.key} 37 amount you owe"] = self.d['37']
+                summary_info[f"{self.key} 37 amount you owe"] = self.d.get('37', 0)
 
             self.push_to_dict('other_designee_n', True)
 
@@ -698,6 +750,9 @@ def fill_taxes(d, config):
 
         def build(self):
             self.push_name_ssn()
+            self.push_to_dict('1', state_refund_taxable)
+            if state_refund_taxable > 0:
+                summary_info[f"{self.key} 1 Taxable state and local income tax refund"] = self.d['1']
             self.push_to_dict('7', unemployment)  # unemployment compensation (1099-G box 1)
             if unemployment > 0:
                 summary_info[f"{self.key} 7 Unemployment compensation"] = unemployment
@@ -1121,13 +1176,15 @@ def fill_taxes(d, config):
             def fill_gains(ls_key, box_index, number_index):
                 self.push_to_dict(f'{number_index}_proceeds', sum_trades[ls_key][box_index]['Proceeds'])
                 self.push_to_dict(f'{number_index}_cost', sum_trades[ls_key][box_index]['Cost'])
-                if not('a' in number_index or 'b' in number_index):
+                if 'a' not in number_index:  # lines 1a and 8a have no adjustment column
                     self.push_to_dict(f'{number_index}_adjustments', sum_trades[ls_key][box_index]['Adjustment'])
                 self.push_to_dict(f'{number_index}_gain', sum_trades[ls_key][box_index]['Gain'])
-            fill_gains("SHORT", "A", "1a")  # b if need adjustments
+            fill_gains("SHORT", "A", "1a")
+            fill_gains("SHORT", "A_adjusted", "1b")
             fill_gains("SHORT", "B", "2")
             fill_gains("SHORT", "C", "3")
             fill_gains("LONG", "D", "8a")
+            fill_gains("LONG", "D_adjusted", "8b")
             fill_gains("LONG", "E", "9")
             fill_gains("LONG", "F", "10")
 
@@ -1213,6 +1270,9 @@ def fill_taxes(d, config):
             for line_key, amount in _parse_amt_adjustments(d).items():
                 self.push_to_dict(f'{line_key}_value', amount)
                 amt_adjustments_total += amount
+            # Line 2b: the taxable state refund (Schedule 1 line 1) isn't AMT income
+            if state_refund_taxable > 0:
+                self.d['2b_value'] = self.d.get('2b_value', 0) - rounded(state_refund_taxable)
             if '2i_value' in self.d:
                 summary_info[f"{self.key} 2i Incentive stock options (ISO spread)"] = self.d['2i_value']
             if amt_adjustments_total != 0:
@@ -1479,10 +1539,15 @@ def fill_taxes(d, config):
 
         def build(self):
             def yield_trades(long_short, form_code):
+                # covered trades (A, D) go straight to Schedule D lines 1a/8a, except those with an adjustment
+                base_code = form_code.split('_')[0]
                 for uu in d['1099']:  # remove crypto transactions
                     if 'Trades' in uu:
                         for tt in uu['Trades']:
-                            if long_short in tt['LongShort'] and form_code == tt['FormCode']:
+                            if long_short in tt['LongShort'] and base_code == tt['FormCode']:
+                                if base_code in ('A', 'D') and \
+                                        (trade_adjustment(tt)[1] != 0) != form_code.endswith('_adjusted'):
+                                    continue
                                 yield tt
                 # 1256 contracts go directly to Schedule D lines 4/11, not through 8949
 
@@ -1492,7 +1557,7 @@ def fill_taxes(d, config):
 
             trades_subsets = []
             trades_per_page_limit = config['trades_per_page_limit']
-            for code in ["A", "B", "C", "D", "E", "F"]:
+            for code in ["A", "A_adjusted", "B", "C", "D", "D_adjusted", "E", "F"]:
                 trades_short = yield_trades(long_short='SHORT', form_code=code)
                 trades_long = yield_trades(long_short='LONG', form_code=code)
                 while True:
@@ -1545,12 +1610,10 @@ def fill_taxes(d, config):
                         cost = t['Cost']
                         self.push_to_dict('{}_1_{}_cost'.format(index, str(i)), cost)
 
-                        if 'WashSaleValue' in t:
-                            adj = t['WashSaleValue']
+                        adj_code, adj = trade_adjustment(t)
+                        if 'WashSaleValue' in t or adj != 0:
                             self.push_to_dict('{}_1_{}_adjustment'.format(index, str(i)), adj)
-                            self.d['{}_1_{}_code'.format(index, str(i))] = t['WashSaleCode']
-                        else:
-                            adj = 0
+                            self.d['{}_1_{}_code'.format(index, str(i))] = adj_code
 
                         gain = round(proceeds) - round(cost) + round(adj)
                         self.push_to_dict('{}_1_{}_gain'.format(index, str(i)), gain)
@@ -1572,8 +1635,9 @@ def fill_taxes(d, config):
 
             # code is A, B, or C
 
-            fill_trades('SHORT', f'short_{code.lower()}', 'I')
-            fill_trades('LONG', f'long_{code.lower()}', 'II')
+            box = code.split('_')[0].lower()
+            fill_trades('SHORT', f'short_{box}', 'I')
+            fill_trades('LONG', f'long_{box}', 'II')
             return self.d.copy() if not (code in ["A", "D"]) else None
 
     class Form8959(Form):
@@ -1652,7 +1716,14 @@ def fill_taxes(d, config):
 
             # Part II - Investment Expenses
             # Line 9a: investment interest expense (Schedule A line 9)
-            # Line 9b: state/local/foreign income tax allocable to NII
+            # Line 9b: state and local income tax allocable to NII: the part deducted on Schedule A (after the SALT cap)
+            # times NII / AGI. Sales tax and the foreign tax credit don't qualify.
+            schedule_a = forms_state.get(k_1040sa, {})
+            agi = forms_state[k_1040].get('11', 0)
+            if schedule_a.get('5_a', 0) > 0 and not d.get('deduct_sales_tax', False) \
+                    and self.d.get('8', 0) > 0 and agi > 0:
+                income_tax_deducted = schedule_a['5_e'] * schedule_a['5_a'] / schedule_a['5_d']
+                self.push_to_dict('9_b', income_tax_deducted * min(1, self.d['8'] / agi))
             # Line 9c: miscellaneous investment expenses (suspended through 2025)
             self.push_sum('9_d', ['9_a', '9_b', '9_c'])
             # Line 10: additional modifications
@@ -1941,11 +2012,14 @@ def fill_taxes(d, config):
                 self.push_to_dict('29', pension_exclusion)
                 if pension_exclusion > 0:
                     summary_info[f"{self.key} 29 Pension and annuity income exclusion"] = rounded(pension_exclusion)
+            # line 4: taxable state refund, subtracted again on line 25
+            self.push_to_dict('4', state_refund_taxable)
+            self.push_to_dict('25', state_refund_taxable)
             self.push_to_dict('14', unemployment)
-            # line 16: other income = federal Schedule 1 additional income (1040 line 8) not reported on line 14,
+            # line 16: other income = federal Schedule 1 additional income (1040 line 8) not reported on lines 4 and 14,
             # e.g. taxable HSA
-            self.push_to_dict('16', forms_state[k_1040].get('8', 0) - unemployment)
-            self.push_sum('17', ['1', '2', '3', '7', '9', '10', '14', '16'])
+            self.push_to_dict('16', forms_state[k_1040].get('8', 0) - unemployment - rounded(state_refund_taxable))
+            self.push_sum('17', ['1', '2', '3', '4', '7', '9', '10', '14', '16'])
             # line 18: total federal adjustments to income (1040 line 10), e.g. HSA deduction
             self.push_to_dict('18', forms_state[k_1040].get('10', 0))
             self.push_to_dict('19', self.d.get('17', 0) - self.d.get('18', 0))
@@ -2077,7 +2151,7 @@ def fill_taxes(d, config):
             self.d['name'] = return_names()
 
             # medical and dental
-            # self.push_to_dict('1', 100)
+            self.push_to_dict('1', d.get('medical_expenses', 0))
             self.push_to_dict('2', forms_state[k_it201]['19'])
             self.push_to_dict('3', self.d['2'] * 0.10)
             self.push_to_dict('4', max(0, self.d.get('1', 0) - self.d['3']))
@@ -2262,6 +2336,35 @@ def fill_taxes(d, config):
 
     state_form.build()  # asynchronous for US Treasury Interest
 
+    def required_annual_payment():
+        """Form 2210 Part I: whether an underpayment penalty can apply. The penalty itself isn't computed: it depends on
+        the payment dates and quarterly interest rates, and the IRS figures it when Form 1040 line 38 is left blank."""
+        f1040 = forms_state[k_1040]
+        current_tax = f1040.get('24', 0) - f1040.get('28', 0)  # line 4: total tax minus refundable credits
+        withholding = f1040.get('25_d', 0) + f1040.get('31', 0)  # line 6
+        if current_tax - withholding < 1_000:  # line 7
+            return
+        required = 0.90 * current_tax  # line 5
+        if prior_year is not None and 'total_tax' in prior_year:
+            high_income = prior_year['adjusted_gross_income'] > \
+                (75_000 if filing_status == 'married_filing_separately' else 150_000)
+            required = min(required, prior_year['total_tax'] * (1.10 if high_income else 1.00))  # lines 8, 9
+        if withholding >= required:
+            return
+        worksheets[w_required_annual_payment] = {
+            '4_current_tax': rounded(current_tax),
+            '6_withholding': rounded(withholding),
+            '9_required_annual_payment': rounded(required),
+            'estimated_payments': f1040.get('26', 0),
+        }
+        shortfall = required - withholding - f1040.get('26', 0)
+        summary_info[f"{w_required_annual_payment} 9 Required annual payment (Form 2210)"] = rounded(required)
+        if shortfall > 0:
+            summary_info[f"{w_required_annual_payment} Short of the required payment, penalty possible"] = rounded(shortfall)
+
+    if d['resident']:
+        required_annual_payment()
+
     # forms_state[k_1040]['married_filling_separately'] = True
 
     # Foreign tax credit carryforward (Form 1116 Schedule B remaining buckets)
@@ -2273,6 +2376,13 @@ def fill_taxes(d, config):
         'schedule_d_net_long_term': forms_state.get(k_1040sd, {}).get('15', 0),
         'schedule_d_loss_deduction': forms_state.get(k_1040sd, {}).get('21', 0),
         'foreign_tax_credit_carryforward': foreign_tax_carryforward,
+        # next year's Form 2210 line 8 and state refund worksheet
+        'adjusted_gross_income': forms_state[k_1040].get('11', 0),
+        'total_tax': forms_state[k_1040].get('24', 0),
+        'itemized_deductions': forms_state.get(k_1040sa, {}).get('17', 0),  # 0 with the standard deduction
+        'standard_deduction': standard_deduction,
+        'salt_paid': forms_state.get(k_1040sa, {}).get('5_d', 0),
+        'salt_deduction': forms_state.get(k_1040sa, {}).get('5_e', 0),
     }
     if remaining_ftc_carryovers:
         carryover['foreign_tax_carryovers'] = remaining_ftc_carryovers

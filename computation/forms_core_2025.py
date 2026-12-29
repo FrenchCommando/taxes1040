@@ -23,6 +23,7 @@ CONFIG_2025 = dict(
     computation_ny_recapture=computation_2025_ny_recapture,
     computation_nyc=computation_2025_nyc,
     standard_deduction=15_750,
+    additional_standard_deduction=2_000,  # per box: age 65+, blind ($1,600 if married)
     amt_exemption=88_100,
     # Form 6251 line 7: 26% up to $239,100, 28% above (i6251 instructions)
     amt_28pct_threshold=239_100,
@@ -67,6 +68,7 @@ CONFIG_2025 = dict(
             computation_ny_recapture=computation_2025_ny_recapture_mfj,
             computation_nyc=computation_2025_nyc_mfj,
             standard_deduction=31_500,
+            additional_standard_deduction=1_600,
             amt_exemption=137_000,
             should_fill_6251_exemption=137_000,
             should_fill_6251_phaseout=1_252_700,
@@ -110,6 +112,7 @@ CONFIG_2025 = dict(
         ),
         married_filing_separately=dict(
             computation=computation_2025_mfs,
+            additional_standard_deduction=1_600,
             amt_exemption=68_500,
             amt_28pct_threshold=119_550,
             amt_28pct_excess=2_391,
@@ -144,6 +147,11 @@ CONFIG_2025 = dict(
         k_1040: {
             '11': ('11_a', '11_b'),  # AGI is repeated as 11b at the top of page 2
             '12': '12_e',
+            '1_h': '1_h_amount',
+            'self_born_before': '12_d_you_born',
+            'self_blind': '12_d_you_blind',
+            'spouse_born_before': '12_d_spouse_born',
+            'spouse_blind': '12_d_spouse_blind',
             '13': '13_a',
             '7_n': None,  # removed in 2025
             '7_value': '7_a',
