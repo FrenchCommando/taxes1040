@@ -147,6 +147,24 @@ class TestRealData(unittest.TestCase):
                 self.assertEqual(actual, expected, f'{name}{year}: mismatch')
 
 
+class TestStateEstimatedPayments(unittest.TestCase):
+    """NY estimated payments made by December 31 are deducted on Schedule A line 5a and IT-196 line 5."""
+
+    def test_deducted_in_the_year_paid(self):
+        data = load_scenario_input(os.path.join(SCENARIOS_DIR, '2026', 'itemized_state_estimated_payments'))
+        withheld = sum(w['State_tax'] + w['Local_tax'] for w in data['W2'])
+        states, _, _, _ = run_fill('2026', data)
+        self.assertEqual(states['Federal/f1040sa']['5_a'], withheld + 5000)  # not the January payment
+        self.assertEqual(states['ny/it196_fill_in']['5'], withheld + 5000)
+        self.assertEqual(states['ny/it201_fill_in']['75'], 8000)  # both count as payments of this year's tax
+
+        del data['EstimatedIncomeTax']
+        before, _, _, _ = run_fill('2026', data)
+        # 5,000 more deductions, all under the SALT cap
+        self.assertEqual(before['Federal/f1040']['15'] - states['Federal/f1040']['15'], 5000)
+        self.assertLess(states['Federal/f1040']['24_a'], before['Federal/f1040']['24_a'])  # total tax
+
+
 class TestDataDir(unittest.TestCase):
     """--data-dir keeps both the input and the output of a run out of the repo."""
 

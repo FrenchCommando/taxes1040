@@ -1,9 +1,9 @@
 """Generate 2026 test scenario input files and their expected outputs.
 
-PROVISIONAL year: federal amounts are final (Rev. Proc. 2025-32 / 2025-19), but NY/NYC values are
-2025 placeholders and field names follow the 2025 forms. See forms/2026/notes.md.
+Federal and NY/NYC amounts are final; a few rules are provisional. See forms/2026/notes.md.
 
-Reuses scenario inputs from generate_scenarios_2025.py (dates inside inputs are cosmetic) and adds
+Reuses scenario inputs from generate_scenarios_2025.py (dates inside inputs are cosmetic, except those of
+state estimated payments, which decide the year of the deduction) and adds
 scenarios for the 2026 law changes.
 
 Scenarios:
@@ -24,6 +24,7 @@ Scenarios:
     mfj_charitable_nonitemizer  - MFJ, standard deduction + cash gifts ($2,000 cap)
     roth_in_plan_conversion     - 401(k) in-plan Roth conversion (1099-R code G) + rollover to Roth IRA (code H)
     mfj_unemployment_roth_conversion - MFJ, NY unemployment (1099-G) + in-plan Roth conversion
+    itemized_state_estimated_payments - NY estimated payments deducted in the year they are paid
 
 Run: python tests/generate_scenarios_2026.py
 """
@@ -101,6 +102,16 @@ SCENARIOS['mfj_unemployment_roth_conversion'] = {
     "1099R": [
         {"Payer": "401k Plan", "GrossDistribution": 30000, "TaxableAmount": 30000, "DistributionCode": "G"},
     ],
+}
+SCENARIOS['itemized_state_estimated_payments'] = {
+    # itemized_wins + NY estimated payments: the December one is deducted this year, the January one is not
+    **SCENARIOS_2025['itemized_wins'],
+    "EstimatedIncomeTax": {
+        "State": [
+            {"Date": "2026/12/30", "Amount": 5000},
+            {"Date": "2027/01/15", "Amount": 3000},
+        ],
+    },
 }
 SCENARIOS['mfj_charitable_nonitemizer'] = {
     # $3,000 of cash gifts, capped at $2,000 for MFJ

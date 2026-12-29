@@ -194,6 +194,13 @@ def fill_taxes(d, config):
     government_federal_tax = sum(g.get('Federal_tax', 0) for g in government_payments)
     state_tax += sum(g.get('State_tax', 0) for g in government_payments)
 
+    # State and local income taxes paid during the year (Schedule A line 5a, IT-196 line 5): withholding plus the
+    # estimated payments made by December 31 (the January one is deducted the year it is paid)
+    state_local_income_tax_paid = state_tax + local_tax + sum(
+        payment["Amount"] for payment in d.get("EstimatedIncomeTax", {}).get("State", [])
+        if payment["Date"].startswith(f"{year}/")
+    )
+
     def excess_social_security_withheld():
         """Schedule 3 line 11, figured separately for each spouse (W2 'Owner').
         Withholding above the yearly max by a single employer isn't claimable (the employer must refund it),
@@ -996,7 +1003,7 @@ def fill_taxes(d, config):
                 self.push_to_dict('5_a_y', True)
                 self.push_to_dict('5_a', d.get('deduct_sales_tax_amount', 0))
             else:
-                self.push_to_dict('5_a', state_tax + local_tax)
+                self.push_to_dict('5_a', state_local_income_tax_paid)
 
             # property tax
             property_tax = 0
@@ -2077,7 +2084,7 @@ def fill_taxes(d, config):
             self.push_to_dict('4', max(0, self.d.get('1', 0) - self.d['3']))
 
             # taxes (NY has no SALT cap)
-            self.push_to_dict('5', state_tax + local_tax)
+            self.push_to_dict('5', state_local_income_tax_paid)
             # line 6: real estate taxes (same as federal Sch A line 5c)
             property_tax = 0
             if "Other" in d:

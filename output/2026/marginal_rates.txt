@@ -1,19 +1,19 @@
 Marginal tax rates (numeric, year=2026, married_filing_jointly)
-Baseline: AGI=$517,279, taxable=$434,886, itemizing, AMT=no, NY AGI=$514,993, NY taxable=$481,597
-Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
+Baseline: AGI=$517,279, taxable=$434,886, itemizing, AMT=no, NY AGI=$514,993, NY taxable=$481,578
+Tax: federal=$92,587, NY state=$32,988, NYC=$18,442
 
   W2 Wages:  (added to the first W2 (wages and Medicare wages))
     Additional                    Federal   NY State        NYC   Combined
     $0 - $10,007                  42.41%     8.99%     5.09%    56.49%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $70,754             42.42%     6.91%     3.91%    53.25%  <- Federal bracket at ordinary taxable income $512,450
     $70,754 - $89,055             46.32%     6.91%     3.91%    57.15%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            35.86%     6.91%     3.91%    46.69%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,174 - $152,266           37.80%     6.91%     3.91%    48.63%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,266 - $166,513           40.86%     6.91%     3.91%    51.69%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
+    $89,055 - $152,174            35.86%     6.91%     3.91%    46.68%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,174 - $152,266           37.80%     6.91%     3.91%    48.62%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,266 - $166,513           40.86%     6.91%     3.91%    51.68%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
     $166,513 - $251,421           35.87%     6.91%     3.91%    46.69%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
-    $251,421 - $307,097           37.76%     6.91%     3.91%    48.59%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
+    $251,421 - $307,097           37.76%     6.91%     3.91%    48.58%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $318,507           35.88%     6.91%     3.91%    46.70%  <- Federal bracket at ordinary taxable income $768,700
-    $318,507 - $485,007           37.88%     6.91%     3.91%    48.70%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $318,507 - $485,007           37.88%     6.91%     3.91%    48.70%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $1,656,407         37.89%     6.85%     3.88%    48.62%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       37.90%   130.35%     3.88%   172.12%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       37.90%     9.65%     3.88%    51.42%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -26,13 +26,13 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $0 - $10,007                  45.31%     8.99%     5.09%    59.39%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $70,754             45.32%     6.91%     3.91%    56.15%  <- Federal bracket at ordinary taxable income $512,450
     $70,754 - $89,055             49.22%     6.91%     3.91%    60.05%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            38.76%     6.91%     3.91%    49.59%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,174 - $152,266           40.70%     6.91%     3.91%    51.53%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,266 - $166,513           43.76%     6.91%     3.91%    54.59%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
+    $89,055 - $152,174            38.76%     6.91%     3.91%    49.58%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,174 - $152,266           40.70%     6.91%     3.91%    51.52%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,266 - $166,513           43.76%     6.91%     3.91%    54.58%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
     $166,513 - $251,421           38.77%     6.91%     3.91%    49.59%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
-    $251,421 - $307,097           40.66%     6.91%     3.91%    51.49%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
+    $251,421 - $307,097           40.66%     6.91%     3.91%    51.48%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $318,507           38.78%     6.91%     3.91%    49.60%  <- Federal bracket at ordinary taxable income $768,700
-    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $1,656,407         40.79%     6.85%     3.88%    51.52%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -48,7 +48,7 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $152,174 - $152,266           20.86%     6.91%     3.91%    31.68%  <- 15% -> 20% capital gain rate at taxable $613,700
     $152,266 - $251,421           23.77%     6.91%     3.91%    34.60%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
     $251,421 - $307,097           25.77%     6.91%     3.91%    36.59%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
-    $307,097 - $485,007           23.78%     6.91%     3.91%    34.61%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $307,097 - $485,007           23.78%     6.91%     3.91%    34.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $647,284           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
     $647,284 - $808,797           40.27%     6.85%     3.88%    51.00%  <- AMT exemption fully phased out (AMTI $1,280,400)
     $808,797 - $1,656,407         23.80%     6.85%     3.88%    34.53%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
@@ -66,7 +66,7 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $152,174 - $152,266           20.86%     6.91%     3.91%    31.68%  <- 15% -> 20% capital gain rate at taxable $613,700
     $152,266 - $251,421           23.77%     6.91%     3.91%    34.60%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
     $251,421 - $307,097           25.77%     6.91%     3.91%    36.59%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
-    $307,097 - $485,007           23.78%     6.91%     3.91%    34.61%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $307,097 - $485,007           23.78%     6.91%     3.91%    34.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $647,284           23.79%     6.85%     3.88%    34.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT starts to apply
     $647,284 - $808,797           40.27%     6.85%     3.88%    51.00%  <- AMT exemption fully phased out (AMTI $1,280,400)
     $808,797 - $1,656,407         23.80%     6.85%     3.88%    34.53%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
@@ -81,13 +81,13 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $0 - $10,007                  45.31%     8.99%     5.09%    59.39%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $70,754             45.32%     6.91%     3.91%    56.15%  <- Federal bracket at ordinary taxable income $512,450
     $70,754 - $89,055             49.22%     6.91%     3.91%    60.05%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            38.76%     6.91%     3.91%    49.59%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,174 - $152,266           40.70%     6.91%     3.91%    51.53%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,266 - $166,513           43.76%     6.91%     3.91%    54.59%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
+    $89,055 - $152,174            38.76%     6.91%     3.91%    49.58%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,174 - $152,266           40.70%     6.91%     3.91%    51.52%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,266 - $166,513           43.76%     6.91%     3.91%    54.58%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
     $166,513 - $251,421           38.77%     6.91%     3.91%    49.59%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
-    $251,421 - $307,097           40.66%     6.91%     3.91%    51.49%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
+    $251,421 - $307,097           40.66%     6.91%     3.91%    51.48%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $318,507           38.78%     6.91%     3.91%    49.60%  <- Federal bracket at ordinary taxable income $768,700
-    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $1,656,407         40.79%     6.85%     3.88%    51.52%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -100,13 +100,13 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $0 - $10,007                  45.31%     8.99%     5.09%    59.39%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $70,754             45.32%     6.91%     3.91%    56.15%  <- Federal bracket at ordinary taxable income $512,450
     $70,754 - $89,055             49.22%     6.91%     3.91%    60.05%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            38.76%     6.91%     3.91%    49.59%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,174 - $152,266           40.70%     6.91%     3.91%    51.53%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,266 - $166,513           43.76%     6.91%     3.91%    54.59%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
+    $89,055 - $152,174            38.76%     6.91%     3.91%    49.58%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,174 - $152,266           40.70%     6.91%     3.91%    51.52%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,266 - $166,513           43.76%     6.91%     3.91%    54.58%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
     $166,513 - $251,421           38.77%     6.91%     3.91%    49.59%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
-    $251,421 - $307,097           40.66%     6.91%     3.91%    51.49%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
+    $251,421 - $307,097           40.66%     6.91%     3.91%    51.48%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $318,507           38.78%     6.91%     3.91%    49.60%  <- Federal bracket at ordinary taxable income $768,700
-    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $318,507 - $485,007           40.78%     6.91%     3.91%    51.60%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $1,656,407         40.79%     6.85%     3.88%    51.52%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       40.80%   130.35%     3.88%   175.02%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       40.80%     9.65%     3.88%    54.32%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -118,13 +118,13 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     Additional                    Federal   NY State        NYC   Combined
     $0 - $10,007                  35.12%     8.99%     5.09%    49.20%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $89,055             35.13%     6.91%     3.91%    45.96%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            25.57%     6.91%     3.91%    36.40%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $89,055 - $152,174            25.57%     6.91%     3.91%    36.39%  <- 15% -> 20% capital gain rate at taxable $613,700
     $152,174 - $152,266           27.62%     6.91%     3.91%    38.44%  <- 15% -> 20% capital gain rate at taxable $613,700
     $152,266 - $163,159           30.57%     6.91%     3.91%    41.39%  <- Federal bracket at ordinary taxable income $512,450
     $163,159 - $251,421           31.77%     6.91%     3.91%    42.59%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
     $251,421 - $307,097           33.93%     6.91%     3.91%    44.75%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $408,767           31.78%     6.91%     3.91%    42.60%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
-    $408,767 - $485,007           29.78%     6.91%     3.91%    40.61%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $408,767 - $485,007           29.78%     6.91%     3.91%    40.61%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $759,991           29.79%     6.85%     3.88%    40.51%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT: gains start to fill the 15% band (ordinary $613,700); AMT starts to apply
     $759,991 - $808,797           40.98%     6.85%     3.88%    51.71%  <- AMT exemption fully phased out (AMTI $1,280,400)
     $808,797 - $958,156           27.00%     6.85%     3.88%    37.73%  <- AMT 26% -> 28% rate (Form 6251 ordinary income $244,500); AMT: gains start to fill the 0% band (ordinary $98,900); AMT: gains start to fill the 15% band (ordinary $613,700); AMT stops applying
@@ -144,8 +144,8 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     $0 - $2,086               0.00%     0.00%     0.00%     0.00%  <- Charitable gifts reach the 0.5% AGI floor; NY charitable gifts reach the 0.5% AGI floor
     $2,086 - $19,131        -31.93%    -3.73%    -2.11%   -37.77%  <- Federal bracket at ordinary taxable income $403,550
     $19,131 - $211,157      -23.91%    -3.76%    -2.13%   -29.79%  <- Federal bracket at ordinary taxable income $211,400
-    $211,157 - $290,902     -21.92%    -3.76%    -2.13%   -27.81%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
-    $290,902 - $321,757     -21.92%    -3.24%    -2.13%   -27.29%  <- Federal bracket at ordinary taxable income $100,800
+    $211,157 - $290,889     -21.92%    -3.76%    -2.13%   -27.81%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $290,889 - $321,757     -21.92%    -3.24%    -2.13%   -27.29%  <- Federal bracket at ordinary taxable income $100,800
     $321,757 - $323,657     -11.95%    -3.24%    -2.13%   -17.33%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
     $323,657 - $338,073     -26.90%    -3.24%    -2.13%   -32.27%  <- 0% -> 15% capital gain rate at taxable $98,900
     $338,073 - $397,757     -11.95%    -3.24%    -2.13%   -17.33%  <- Federal bracket at ordinary taxable income $24,800
@@ -154,21 +154,21 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
 
   Property tax:  (added to Schedule A line 5c / IT-196 line 6)
     Additional          Federal   NY State        NYC   Combined
-    $0 - $288,816        0.00%    -3.76%    -2.13%    -5.88%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
-    $288,816 - ...       0.00%    -3.24%    -2.13%    -5.37%
+    $0 - $288,803        0.00%    -3.76%    -2.13%    -5.88%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $288,803 - ...       0.00%    -3.24%    -2.13%    -5.37%
 
   Roth conversion (401(k) in-plan):  (new fully taxable 1099-R, code G (1040 line 5b))
     Additional                    Federal   NY State        NYC   Combined
     $0 - $10,007                  41.51%     8.99%     5.09%    55.60%  <- NY itemized deduction adjustment reaches 50% (NYAGI $525,000)
     $10,007 - $70,754             41.52%     6.91%     3.91%    52.35%  <- Federal bracket at ordinary taxable income $512,450
-    $70,754 - $89,055             45.42%     6.91%     3.91%    56.25%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
-    $89,055 - $152,174            34.96%     6.91%     3.91%    45.79%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,174 - $152,266           36.90%     6.91%     3.91%    47.73%  <- 15% -> 20% capital gain rate at taxable $613,700
-    $152,266 - $166,513           39.96%     6.91%     3.91%    50.79%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
+    $70,754 - $89,055             45.42%     6.91%     3.91%    56.24%  <- SALT cap reaches the $10,000 floor (AGI $606,333)
+    $89,055 - $152,174            34.96%     6.91%     3.91%    45.78%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,174 - $152,266           36.90%     6.91%     3.91%    47.72%  <- 15% -> 20% capital gain rate at taxable $613,700
+    $152,266 - $166,513           39.96%     6.91%     3.91%    50.78%  <- Gains start to fill the 15% band (ordinary taxable $613,700)
     $166,513 - $251,421           34.97%     6.91%     3.91%    45.79%  <- IRC 68 itemized deduction limitation begins (income before deductions over $768,700)
-    $251,421 - $307,097           36.86%     6.91%     3.91%    47.69%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
+    $251,421 - $307,097           36.86%     6.91%     3.91%    47.68%  <- IRC 68 limitation reaches 5.4% of all itemized deductions (income over $768,700 exceeds them)
     $307,097 - $318,507           34.98%     6.91%     3.91%    45.80%  <- Federal bracket at ordinary taxable income $768,700
-    $318,507 - $485,007           36.98%     6.91%     3.91%    47.80%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,057
+    $318,507 - $485,007           36.98%     6.91%     3.91%    47.80%  <- NY itemized deduction limited to 50% of charitable gifts (NYAGI $1M); NY switches to the standard deduction; cliff: tax +$1,068
     $485,007 - $1,656,407         36.99%     6.85%     3.88%    47.72%  <- NY bracket at taxable $2,155,350; cliff: tax +$19,373
     $1,656,407 - $1,690,357       37.00%   130.35%     3.88%   171.22%  <- NY recapture phase-in ends (NYAGI $2,205,350)
     $1,690,357 - $4,501,057       37.00%     9.65%     3.88%    50.52%  <- NY bracket at taxable $5,000,000; cliff: tax +$10,433
@@ -180,8 +180,8 @@ Tax: federal=$92,587, NY state=$32,989, NYC=$18,442
     Additional               Federal   NY State        NYC   Combined
     $0 - $22,227            -24.27%    -3.73%    -2.11%   -30.12%  <- Federal bracket at ordinary taxable income $403,550; cliff: tax -$10
     $22,227 - $274,635      -18.20%    -3.76%    -2.13%   -24.09%  <- Federal bracket at ordinary taxable income $211,400
-    $274,635 - $288,816     -16.68%    -3.76%    -2.13%   -22.58%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
-    $288,816 - $419,919     -16.68%    -3.24%    -2.13%   -22.06%  <- Federal bracket at ordinary taxable income $100,800
+    $274,635 - $288,803     -16.68%    -3.76%    -2.13%   -22.58%  <- NY bracket at taxable $323,200; cliff: tax -$3,071
+    $288,803 - $419,919     -16.68%    -3.24%    -2.13%   -22.06%  <- Federal bracket at ordinary taxable income $100,800
     $419,919 - $422,415      -9.10%    -3.24%    -2.13%   -14.48%  <- Gains start to fill the 0% band (ordinary taxable $98,900)
     $422,415 - $441,352     -20.48%    -3.24%    -2.13%   -25.85%  <- 0% -> 15% capital gain rate at taxable $98,900
     $441,352 - ...           -9.10%    -3.24%    -2.13%   -14.48%
