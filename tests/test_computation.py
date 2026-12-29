@@ -165,6 +165,17 @@ class TestStateEstimatedPayments(unittest.TestCase):
         self.assertLess(states['Federal/f1040']['24_a'], before['Federal/f1040']['24_a'])  # total tax
 
 
+class TestLongTermGainWithoutDividends(unittest.TestCase):
+    """A net long-term gain is taxed at the capital gain rates even without qualified dividends."""
+
+    def test_long_term_taxed_at_15_percent(self):
+        data = load_scenario_input(os.path.join(SCENARIOS_DIR, '2026', 'long_term_gain_no_dividends'))
+        states, _, _, _ = run_fill('2026', data)
+        del data['1099']
+        without_gain, _, _, _ = run_fill('2026', data)
+        self.assertEqual(states['Federal/f1040']['16'] - without_gain['Federal/f1040']['16'], 20000 * 0.15)
+
+
 class TestDataDir(unittest.TestCase):
     """--data-dir keeps both the input and the output of a run out of the repo."""
 

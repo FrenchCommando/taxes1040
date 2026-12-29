@@ -496,7 +496,9 @@ def fill_taxes(d, config):
             self.d.setdefault('15', 0)  # 'If zero or less, enter -0-'
             summary_info[f"{self.key} 15 Taxable income"] = self.d['15']
 
-            if dividends_qualified:
+            # the worksheet applies with qualified dividends (line 3a) or a net capital gain (Schedule D lines 15, 16 > 0)
+            schedule_d = forms_state.get(k_1040sd, {})
+            if dividends_qualified or min(schedule_d.get('15', 0), schedule_d.get('16', 0)) > 0:
                 qualified_dividend_worksheet = QualifiedDividendsCapitalGainTaxWorksheet()
                 qualified_dividend_worksheet.build()  # enters value in 16
             else:
@@ -1827,7 +1829,7 @@ def fill_taxes(d, config):
 
         def build(self):
             self.d[1] = forms_state[k_1040]['15']  # except if foreign earned income
-            self.d[2] = forms_state[k_1040]['3_a']
+            self.d[2] = forms_state[k_1040].get('3_a', 0)
             if schedule_d_filed:
                 self.d[3] = max(0, min(forms_state[k_1040sd]['15'], forms_state[k_1040sd]['16']))
             else:

@@ -25,6 +25,7 @@ Scenarios:
     roth_in_plan_conversion     - 401(k) in-plan Roth conversion (1099-R code G) + rollover to Roth IRA (code H)
     mfj_unemployment_roth_conversion - MFJ, NY unemployment (1099-G) + in-plan Roth conversion
     itemized_state_estimated_payments - NY estimated payments deducted in the year they are paid
+    long_term_gain_no_dividends - capital gain rates apply without qualified dividends
 
 Run: python tests/generate_scenarios_2026.py
 """
@@ -112,6 +113,23 @@ SCENARIOS['itemized_state_estimated_payments'] = {
             {"Date": "2027/01/15", "Amount": 3000},
         ],
     },
+}
+SCENARIOS['long_term_gain_no_dividends'] = {
+    # net long-term gain without qualified dividends still gets the capital gain rates
+    "W2": [BASE_W2],
+    "1099": [
+        {
+            "Institution": "Broker",
+            "Trades": [
+                {
+                    "SalesDescription": "STOCK", "Shares": "100",
+                    "DateAcquired": "2024/01/10", "DateSold": "2026/12/30",
+                    "WashSaleCode": "", "WashSaleValue": 0,
+                    "Proceeds": 50000, "Cost": 30000, "LongShort": "LONG", "FormCode": "D",
+                },
+            ],
+        },
+    ],
 }
 SCENARIOS['mfj_charitable_nonitemizer'] = {
     # $3,000 of cash gifts, capped at $2,000 for MFJ
