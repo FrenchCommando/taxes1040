@@ -28,13 +28,13 @@ Rules verified against the 2026 forms/drafts:
 - `amt_phaseout_rate`: 0.50 (Form 6251 Exemption Worksheet line 5).
 - `charitable_nonitemizer_limit`: cash gifts deducted on **Form 1040 line 12f** (not DAFs). Confirmed allowed for AMT on final 2026 Form 6251 (line 1a uses 1040 line 14 minus Schedule 1-A line 43; line 2a adds back only 1040 line 12e).
 - `charitable_agi_floor_rate`: 0.5% of AGI on **Schedule A line 15** (Charitable Contribution Limitation Worksheet, applied to lines 11 + 12 + 14).
-- `itemized_limitation_rate`: **5.4% (`0.054`)** per draft 2026 Schedule A *Itemized Deduction Worksheet — Line 18*, line 8 (rounding IRC 68's 2/37).
+- `itemized_limitation_rate`: **5.4% (`0.054`)** per draft 2026 Schedule A *Itemized Deduction Worksheet - Line 18*, line 8 (rounding IRC 68's 2/37).
 - **Form 1040 layout changes (final):** `12f` = non-itemizer charitable, `13a` = Schedule 1-A line 44, `13b` = QBI (swapped from 2025), `24a`/`24b`/`24c` = total tax split, `32a`/`32b`/`32c` = refundable credits split.
 - **Schedule 1-A layout changes (final):** expanded to 3 pages; senior deduction moved from line 37 -> **43**, total from line 38 -> **44**.
 
 ## NY / NYC (final IT-2105-I & IT-196 / IT-196-I 2026)
 
-- NYS rate schedules (five lowest brackets cut 0.1% to 3.90%–5.90%), recapture worksheets 1–11, standard deductions ($8,000 / $16,050 / $11,200), NYC rate schedules, and NYC school tax credits from **IT-2105-I (2026)**.
+- NYS rate schedules (five lowest brackets cut 0.1% to 3.90%-5.90%), recapture worksheets 1-11, standard deductions ($8,000 / $16,050 / $11,200), NYC rate schedules, and NYC school tax credits from **IT-2105-I (2026)**.
 - **IT-196 Line 40 thresholds** from **IT-196-I (2026)**: $349,750 Single / $419,700 MFJ / $384,750 HoH / $209,850 MFS (and Line 40 worksheet line 2 drops line 16a).
 - **IT-196 0.5% charitable AGI floor**: final 2026 IT-196 conforms to the 0.5% federal AGI floor (lines `16a` cash, `16c` non-cash, `16d` carryover, `17` sum, `18a` federal AGI, `18b` 0.5% floor, `19` net). NY still uses its own 3%/80% Line 40 worksheet rather than federal IRC 68.
 
